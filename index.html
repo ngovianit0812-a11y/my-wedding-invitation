@@ -3,7 +3,7 @@
    <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>We're getting married</title>
+      <title>An ❤️ Hoàn - We're getting married</title>
       <!-- VỊ TRÍ CHÈN: Hãy dán đoạn code trái tim vào ngay đây -->
       <link
          rel="icon"
@@ -20,7 +20,6 @@
          sizes="192x192"
       />
       <!-- HẾT VỊ TRÍ CHÈN -->
-
       <!-- Nhúng Font chữ cao cấp từ Google Fonts -->
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,917 +27,184 @@
          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;400;500&display=swap"
          rel="stylesheet"
       />
-
       <!-- Nhúng thư viện hiệu ứng cuộn trang Animate On Scroll (AOS) -->
       <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-
       <style>
-         :root {
-            --primary: #1c2c22; /* Xanh rêu đậm hoàng gia */
-            --gold: #c5a880; /* Vàng champagne sang trọng */
-            --gold-light: #f4f0ea; /* Nền kem nhạt quý phái */
-            --text-dark: #2c2c2c; /* Chữ chính đen xám nhạt dịu mắt */
-            --text-light: #666666; /* Chữ phụ */
-            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-         }
-
-         /* Khởi tạo CSS Reset cơ bản */
-         * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-         }
-         body {
-            font-family: "Cormorant Garamond", serif;
-            background-color: #fbfbfa;
-            color: var(--text-dark);
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-         }
-
-         /* Cấu trúc Tiêu đề nghệ thuật */
-         h1,
-         h2,
-         h3,
-         h4 {
-            font-family: "Cinzel", serif;
-            font-weight: 400;
-            letter-spacing: 2px;
-            color: var(--primary);
-         }
-         .serif-italic {
-            font-family: "Cormorant Garamond", serif;
-            font-style: italic;
-            font-weight: 400;
-         }
-
-         /* Menu Điều hướng Tối giản tinh tế */
-         nav {
-            background: rgba(255, 255, 255, 0.85);
-            padding: 20px;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(197, 168, 128, 0.15);
-            display: flex;
-            justify-content: center;
-            gap: 35px;
-         }
-         nav a {
-            text-decoration: none;
-            color: var(--primary);
-            font-family: "Montserrat", sans-serif;
-            font-size: 0.75rem;
-            font-weight: 400;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            transition: var(--transition);
-            position: relative;
-            padding: 5px 0;
-         }
-         nav a::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 1px;
-            background: var(--gold);
-            transition: var(--transition);
-            transform: translateX(-50%);
-         }
-         nav a:hover::after {
-            width: 100%;
-         }
-         nav a:hover {
-            color: var(--gold);
-         }
-
-         /* Khung nội dung chung */
-         section {
-            padding: 120px 24px;
-            max-width: 1100px;
-            margin: 0 auto;
-            text-align: center;
-         }
-         .section-header {
-            margin-bottom: 60px;
-         }
-         .section-header h2 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 10px;
-         }
-         .section-header .divider {
-            width: 60px;
-            height: 1px;
-            background: var(--gold);
-            margin: 20px auto;
-            position: relative;
-         }
-         .section-header .divider::after {
-            content: "♦";
-            position: absolute;
-            top: -7px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #fbfbfa;
-            padding: 0 6px;
-            color: var(--gold);
-            font-size: 0.6rem;
-         }
-
-         /* 1. Mở đầu cao cấp (Hero Banner) */
-         .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background:
-   linear-gradient(rgba(28, 44, 34, 0.4), rgba(28, 44, 34, 0.4)),
+:root{--primary:#1c2c22;/* Xanh rêu đậm hoàng gia */
+--gold:#c5a880;/* Vàng champagne sang trọng */
+--gold-light:#f4f0ea;/* Nền kem nhạt quý phái */
+--text-dark:#2c2c2c;/* Chữ chính đen xám nhạt dịu mắt */
+--text-light:#666666;/* Chữ phụ */
+--transition:all 0.5s cubic-bezier(0.25, 1, 0.5, 1);}
+/* Khởi tạo CSS Reset cơ bản */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Cormorant Garamond", serif;background-color:#fbfbfa;color:var(--text-dark);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+/* Cấu trúc Tiêu đề nghệ thuật */
+h1, h2, h3, h4{font-family:"Cinzel", serif;font-weight:400;letter-spacing:2px;color:var(--primary);}
+.serif-italic{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:400;}
+/* Menu Điều hướng Tối giản tinh tế */
+nav{background:rgba(255, 255, 255, 0.85);padding:20px;position:fixed;top:0;width:100%;z-index:1000;backdrop-filter:blur(10px);border-bottom:1px solid rgba(197, 168, 128, 0.15);display:flex;justify-content:center;gap:35px;}
+nav a{text-decoration:none;color:var(--primary);font-family:"Montserrat", sans-serif;font-size:0.75rem;font-weight:400;letter-spacing:2px;text-transform:uppercase;transition:var(--transition);position:relative;padding:5px 0;}
+nav a::after{content:"";position:absolute;bottom:0;left:50%;width:0;height:1px;background:var(--gold);transition:var(--transition);transform:translateX(-50%);}
+nav a:hover::after{width:100%;}
+nav a:hover{color:var(--gold);}
+/* Khung nội dung chung */
+section{padding:120px 24px;max-width:1100px;margin:0 auto;text-align:center;}
+.section-header{margin-bottom:60px;}
+.section-header h2{font-size:2rem;color:var(--primary);margin-bottom:10px;}
+.section-header .divider{width:60px;height:1px;background:var(--gold);margin:20px auto;position:relative;}
+.section-header .divider::after{content:"♦";position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:#fbfbfa;padding:0 6px;color:var(--gold);font-size:0.6rem;}
+/* 1. Mở đầu cao cấp (Hero Banner) */
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(rgba(28, 44, 34, 0.4), rgba(28, 44, 34, 0.4)),
    url("./anh-cuoi-cua-chung-minh.jpg")
-      no-repeat center center/cover;
-            color: white;
-            padding: 20px;
-            position: relative;
-         }
-         .hero-sub {
-            font-family: "Montserrat", sans-serif;
-            font-size: 0.85rem;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            color: var(--gold);
-            font-weight: 200;
-         }
-         .hero h1 {
-            font-size: 4.5rem;
-            color: white;
-            margin: 25px 0;
-            font-weight: 400;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-            line-height: 1.2;
-         }
-         .hero-date {
-            font-family: "Cinzel", serif;
-            font-size: 1.3rem;
-            letter-spacing: 4px;
-            border-top: 1px solid rgba(255, 255, 255, 0.3);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 12px 30px;
-            margin-top: 15px;
-         }
-
-         /* Đồng hồ đếm ngược hoàng gia */
-         .countdown {
-            display: flex;
-            gap: 30px;
-            margin-top: 50px;
-         }
-         .countdown-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-width: 70px;
-         }
-         .countdown-num {
-            font-family: "Cormorant Garamond", serif;
-            font-size: 3rem;
-            font-weight: 300;
-            color: white;
-            line-height: 1;
-         }
-         .countdown-label {
-            font-family: "Montserrat", sans-serif;
-            font-size: 0.65rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-top: 8px;
-         }        
-         
+      no-repeat center center/cover;color:white;padding:20px;position:relative;}
+.hero-sub{font-family:"Montserrat", sans-serif;font-size:0.85rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:200;}
+.hero h1{font-size:4.5rem;color:white;margin:25px 0;font-weight:400;text-shadow:0 4px 20px rgba(0, 0, 0, 0.15);line-height:1.2;}
+.hero-date{font-family:"Cinzel", serif;font-size:1.3rem;letter-spacing:4px;border-top:1px solid rgba(255, 255, 255, 0.3);border-bottom:1px solid rgba(255, 255, 255, 0.3);padding:12px 30px;margin-top:15px;}
+/* Đồng hồ đếm ngược hoàng gia */
+.countdown{display:flex;gap:30px;margin-top:50px;}
+.countdown-item{display:flex;flex-direction:column;align-items:center;min-width:70px;}
+.countdown-num{font-family:"Cormorant Garamond", serif;font-size:3rem;font-weight:300;color:white;line-height:1;}
+.countdown-label{font-family:"Montserrat", sans-serif;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:8px;}
 /* 2. Our Story - Slideshow */
-
-.story-slideshow {
-   position: relative;
-   max-width: 850px;
-   margin: 40px auto 0;
-   overflow: hidden;
-   background: var(--primary);
-   box-shadow: 0 15px 40px rgba(28, 44, 34, 0.12);
-}
-
-.story-slide {
-   /* Các slide cùng chiếm một ô grid: chiều cao slideshow không đổi khi chuyển ảnh. */
-   display: block;
-   grid-area: 1 / 1;
-   position: relative;
-   visibility: hidden;
-   opacity: 0;
-   pointer-events: none;
-   animation: none;
-}
-
-.story-slide.active {
-   visibility: visible;
-   opacity: 1;
-   pointer-events: auto;
-   animation: storyFade 0.8s ease;
-}
-
-.story-slideshow {
-   display: grid;
-   align-items: start;
-}
-
-.story-slide img {
-   display: block;
-   width: 100%;
-   height: 520px;
-   min-height: 520px;
-   max-height: 520px;
-   object-fit: cover;
-}
-
-.story-caption {
-   box-sizing: border-box;
-   min-height: 190px;
-}
-         /* Ngăn trình duyệt kéo ảnh mặc định */
-.story-slide img {
-    -webkit-user-drag: none;
-    user-drag: none;
-    user-select: none;
-    -webkit-user-select: none;
-    pointer-events: none;
-}
-         /* Con trỏ khi ở khu vực slideshow */
-.story-slideshow {
-    cursor: grab;
-}
-
-.story-slideshow:active {
-    cursor: grabbing;
-}
-
-.story-caption {
-   background: var(--primary);
-   color: white;
-   padding: 30px 60px 55px;
-   text-align: center;
-}
-
-.story-caption h3 {
-   color: var(--gold);
-   font-size: 1.5rem;
-   margin-bottom: 15px;
-}
-
-.story-caption p {
-   color: rgba(255, 255, 255, 0.85);
-   font-size: 1.2rem;
-   line-height: 1.8;
-}
-
-
-
+.story-slideshow{position:relative;max-width:850px;margin:40px auto 0;overflow:hidden;background:var(--primary);box-shadow:0 15px 40px rgba(28, 44, 34, 0.12);}
+.story-slide{/* Các slide cùng chiếm một ô grid: chiều cao slideshow không đổi khi chuyển ảnh. */
+display:block;grid-area:1 / 1;position:relative;visibility:hidden;opacity:0;pointer-events:none;animation:none;}
+.story-slide.active{visibility:visible;opacity:1;pointer-events:auto;animation:storyFade 0.8s ease;}
+.story-slideshow{display:grid;align-items:start;}
+.story-slide img{display:block;width:100%;height:520px;min-height:520px;max-height:520px;object-fit:cover;}
+.story-caption{box-sizing:border-box;min-height:190px;}
+/* Ngăn trình duyệt kéo ảnh mặc định */
+.story-slide img{-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none;}
+/* Con trỏ khi ở khu vực slideshow */
+.story-slideshow{cursor:grab;}
+.story-slideshow:active{cursor:grabbing;}
+.story-caption{background:var(--primary);color:white;padding:30px 60px 55px;text-align:center;}
+.story-caption h3{color:var(--gold);font-size:1.5rem;margin-bottom:15px;}
+.story-caption p{color:rgba(255, 255, 255, 0.85);font-size:1.2rem;line-height:1.8;}
 /* Cho phép vuốt ngang để chuyển ảnh, vẫn cuộn trang theo chiều dọc */
-.story-slideshow {
-   touch-action: pan-y;
-   user-select: none;
-   -webkit-user-select: none;
-   cursor: grab;
-}
-
-         
-
-.story-slideshow:active {
-   cursor: grabbing;
-}
-
-.story-slide img {
-   -webkit-user-drag: none;
-   pointer-events: none;
-}
-
-.story-controls {
-   position: relative;
-   left: auto;
-   bottom: auto;
-   transform: none;
-   z-index: 6;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   gap: 10px;
-   width: fit-content;
-   height: 34px;
-   margin: 10px auto 0;
-}
-
-.story-dots {
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   gap: 10px;
-}
-
-.story-dot {
-   display: block;
-   flex: 0 0 9px;
-   width: 9px;
-   height: 9px;
-   border-radius: 50%;
-   background: #888888;
-   cursor: pointer;
-   transition: background-color 0.25s ease;
-}
-
-.story-dot.active {
-   background: #c5a15e;
-   transform: none;
-}
-
+.story-slideshow{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;}
+.story-slideshow:active{cursor:grabbing;}
+.story-slide img{-webkit-user-drag:none;pointer-events:none;}
+.story-controls{position:relative;left:auto;bottom:auto;transform:none;z-index:6;display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;height:34px;margin:10px auto 0;}
+.story-dots{display:flex;align-items:center;justify-content:center;gap:10px;}
+.story-dot{display:block;flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#888888;cursor:pointer;transition:background-color 0.25s ease;}
+.story-dot.active{background:#c5a15e;transform:none;}
 /* Mũi tên nhỏ, mảnh và cùng tông vàng với dot đang chọn */
-.story-arrow {
-   position: static;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   flex: 0 0 12px;
-   width: 12px;
-   height: 20px;
-   padding: 0;
-   border: 0;
-   border-radius: 0;
-   background: transparent;
-   color: #c5a15e;
-   font-family: Arial, sans-serif;
-   font-size: 20px;
-   font-weight: 400;
-   line-height: 1;
-   cursor: pointer;
-   transition: color 0.2s ease, opacity 0.2s ease;
-   -webkit-tap-highlight-color: transparent;
+.story-arrow{position:static;display:flex;align-items:center;justify-content:center;flex:0 0 12px;width:12px;height:20px;padding:0;border:0;border-radius:0;background:transparent;color:#c5a15e;font-family:Arial, sans-serif;font-size:20px;font-weight:400;line-height:1;cursor:pointer;transition:color 0.2s ease, opacity 0.2s ease;-webkit-tap-highlight-color:transparent;}
+.story-arrow:hover{background:transparent;color:#d8b879;transform:none;}
+.story-prev, .story-next{left:auto;right:auto;}
+.story-arrow:focus-visible{outline:1px solid #c5a15e;outline-offset:2px;}
+@keyframes storyFade{from{opacity:0.4;transform:scale(1.01);}
+to{opacity:1;transform:scale(1);}
 }
-
-.story-arrow:hover {
-   background: transparent;
-   color: #d8b879;
-   transform: none;
-}
-
-.story-prev,
-.story-next {
-   left: auto;
-   right: auto;
-}
-
-.story-arrow:focus-visible {
-   outline: 1px solid #c5a15e;
-   outline-offset: 2px;
-}
-
-
-@keyframes storyFade {
-   from {
-      opacity: 0.4;
-      transform: scale(1.01);
-   }
-   to {
-      opacity: 1;
-      transform: scale(1);
-   }
-}
-
 /* Hiển thị tốt trên điện thoại */
-@media (max-width: 768px) {
-   .story-slide img {
-      height: 350px;
-      min-height: 350px;
-      max-height: 350px;
-   }
-
-   .story-caption {
-      min-height: 190px;
-      box-sizing: border-box;
-   }
-
-   .story-caption {
-      padding: 25px 25px 55px;
-   }
-
-   .story-caption h3 {
-      font-size: 1.15rem;
-   }
-
-   .story-caption p {
-      font-size: 1.05rem;
-   }
-
+@media (max-width: 768px){.story-slide img{height:350px;min-height:350px;max-height:350px;}
+.story-caption{min-height:190px;box-sizing:border-box;}
+.story-caption{padding:25px 25px 55px;}
+.story-caption h3{font-size:1.15rem;}
+.story-caption p{font-size:1.05rem;}
 }
-
-
-         /* 3. Lịch trình sự kiện kiểu thiệp Luxury */
-         .event-container {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-         }
-         .event-card {
-            background: white;
-            border: 1px solid rgba(195, 168, 128, 0.3);
-            padding: 60px 40px;
-            width: 45%;
-            min-width: 340px;
-            border-radius: 2px;
-            position: relative;
-            transition: var(--transition);
-            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.02);
-         }
-         .event-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(28, 44, 34, 0.05);
-            border-color: var(--gold);
-         }
-         .event-card h3 {
-            font-size: 1.4rem;
-            letter-spacing: 3px;
-            margin-bottom: 20px;
-            color: var(--primary);
-         }
-         .event-time {
-            font-size: 2.2rem;
-            color: var(--gold);
-            margin-bottom: 15px;
-            font-weight: 300;
-         }
-         .event-detail {
-            font-size: 1.15rem;
-            color: var(--text-light);
-            margin-bottom: 5px;
-         }
-         .event-address {
-            font-family: "Montserrat", sans-serif;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            color: var(--text-dark);
-            text-transform: uppercase;
-            margin-top: 15px;
-         }
-         .event-directions {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 18px;
-            padding: 10px 16px;
-            border: 1px solid var(--gold);
-            color: var(--primary);
-            font-family: "Montserrat", sans-serif;
-            font-size: 0.72rem;
-            letter-spacing: 1.5px;
-            text-decoration: none;
-            text-transform: uppercase;
-            transition: var(--transition);
-         }
-         .event-directions:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #fff;
-         }
-         .event-directions .location-pin {
-            width: 17px;
-            height: 17px;
-            flex: 0 0 17px;
-            display: block;
-            color: #c5a880;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 1.6;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            transition: var(--transition);
-         }
-         .event-directions:hover .location-pin {
-            color: #fff;
-         }
-
-         /* 4. Form RSVP chuẩn mực */
-         .rsvp-box {
-            background: white;
-            border: 1px solid rgba(195, 168, 128, 0.25);
-            max-width: 650px;
-            margin: 0 auto;
-            padding: 60px 50px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
-         }
-         .rsvp-form {
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-            gap: 20px;
-         }
-         .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-         }
-         .form-group label {
-            font-family: "Montserrat", sans-serif;
-            font-size: 0.7rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--primary);
-            font-weight: 500;
-         }
-         .rsvp-form input,
-         .rsvp-form select {
-            padding: 14px;
-            border: 1px solid #e0e0e0;
-            font-family: "Montserrat", sans-serif;
-            font-size: 0.8rem;
-            background: #fafafa;
-            border-radius: 0;
-            transition: var(--transition);
-         }
-         .rsvp-form input:focus,
-         .rsvp-form select:focus {
-            outline: none;
-            border-color: var(--gold);
-            background: white;
-         }
-         .btn-gold {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 16px;
-            font-family: "Montserrat", sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: var(--transition);
-            margin-top: 10px;
-         }
-         .btn-gold:hover {
-            background: var(--gold);
-            color: white;
-         }
-
-         /* 5. Khu vực Quà tặng nghệ thuật */
-         .gift-grid {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            flex-wrap: wrap;
-         }
-         .gift-card {
-            background: white;
-            padding: 40px;
-            border: 1px solid #f0edf7;
-            width: 300px;
-            text-align: center;
-         }
-         .qr-code {
-            width: 160px;
-            height: 160px;
-            margin: 25px auto;
-            background: #f9f9f9;
-            border: 1px solid #eee;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            color: #aaa;
-            font-family: "Montserrat", sans-serif;
-         }
-         .gift-card h4 {
-            font-size: 1.1rem;
-            letter-spacing: 2px;
-            color: var(--primary);
-         }
-         .gift-info {
-            font-family: "Montserrat", sans-serif;
-            font-size: 0.8rem;
-            line-height: 1.8;
-            color: var(--text-light);
-            margin-top: 15px;
-         }
-
-         /* Phần kết trang (Footer) */
-         footer {
-            background: var(--primary);
-            color: rgba(255, 255, 255, 0.7);
-            padding: 60px 24px;
-            text-align: center;
-            border-top: 2px solid var(--gold);
-         }
-         footer h3 {
-            color: var(--gold);
-            font-size: 1.8rem;
-            margin-bottom: 15px;
-         }
-         footer p {
-            font-size: 1.1rem;
-            font-weight: 300;
-         }
-
-         /* Thiết kế tương thích hoàn hảo cho điện thoại (Responsive Mobile) */
-         @media (max-width: 768px) {
-            nav {
-               gap: 15px;
-               padding: 15px;
-            }
-            nav a {
-               font-size: 0.65rem;
-               letter-spacing: 1px;
-            }
-            .hero h1 {
-               font-size: 2.8rem;
-            }
-            section {
-               padding: 80px 20px;
-            }
-            .story-grid {
-               flex-direction: column;
-               gap: 40px;
-            }
-            .story-img,
-            .story-content {
-               width: 100%;
-               text-align: center;
-            }
-            .story-img {
-               height: 350px;
-            }
-            .event-card {
-               width: 100%;
-               padding: 40px 25px;
-            }
-            .rsvp-box {
-               padding: 40px 25px;
-            }
-         }
-         
+/* 3. Lịch trình sự kiện kiểu thiệp Luxury */
+.event-container{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:20px;}
+.event-card{background:white;border:1px solid rgba(195, 168, 128, 0.3);padding:60px 40px;width:45%;min-width:340px;border-radius:2px;position:relative;transition:var(--transition);box-shadow:0 5px 25px rgba(0, 0, 0, 0.02);}
+.event-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(28, 44, 34, 0.05);border-color:var(--gold);}
+.event-card h3{font-size:1.4rem;letter-spacing:3px;margin-bottom:20px;color:var(--primary);}
+.event-time{font-size:2.2rem;color:var(--gold);margin-bottom:15px;font-weight:300;}
+.event-detail{font-size:1.15rem;color:var(--text-light);margin-bottom:5px;}
+.event-address{font-family:"Montserrat", sans-serif;font-size:0.75rem;letter-spacing:1px;color:var(--text-dark);text-transform:uppercase;margin-top:15px;}
+.event-directions{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border:1px solid var(--gold);color:var(--primary);font-family:"Montserrat", sans-serif;font-size:0.72rem;letter-spacing:1.5px;text-decoration:none;text-transform:uppercase;transition:var(--transition);}
+.event-directions:hover{background:var(--primary);border-color:var(--primary);color:#fff;}
+.event-directions .location-pin{width:17px;height:17px;flex:0 0 17px;display:block;color:#c5a880;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:var(--transition);}
+.event-directions:hover .location-pin{color:#fff;}
+/* 4. Form RSVP chuẩn mực */
+.rsvp-box{background:white;border:1px solid rgba(195, 168, 128, 0.25);max-width:650px;margin:0 auto;padding:60px 50px;box-shadow:0 10px 40px rgba(0, 0, 0, 0.02);}
+.rsvp-form{display:flex;flex-direction:column;text-align:left;gap:20px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-group label{font-family:"Montserrat", sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--primary);font-weight:500;}
+.rsvp-form input, .rsvp-form select{padding:14px;border:1px solid #e0e0e0;font-family:"Montserrat", sans-serif;font-size:0.8rem;background:#fafafa;border-radius:0;transition:var(--transition);}
+.rsvp-form input:focus, .rsvp-form select:focus{outline:none;border-color:var(--gold);background:white;}
+.btn-gold{background:var(--primary);color:white;border:none;padding:16px;font-family:"Montserrat", sans-serif;font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:var(--transition);margin-top:10px;}
+.btn-gold:hover{background:var(--gold);color:white;}
+/* 5. Khu vực Quà tặng nghệ thuật */
+.gift-grid{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+.gift-card{background:white;padding:40px;border:1px solid #f0edf7;width:300px;text-align:center;}
+.qr-code{width:160px;height:160px;margin:25px auto;background:#f9f9f9;border:1px solid #eee;display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:#aaa;font-family:"Montserrat", sans-serif;}
+.gift-card h4{font-size:1.1rem;letter-spacing:2px;color:var(--primary);}
+.gift-info{font-family:"Montserrat", sans-serif;font-size:0.8rem;line-height:1.8;color:var(--text-light);margin-top:15px;}
+/* Phần kết trang (Footer) */
+footer{background:var(--primary);color:rgba(255, 255, 255, 0.7);padding:60px 24px;text-align:center;border-top:2px solid var(--gold);}
+footer h3{color:var(--gold);font-size:1.8rem;margin-bottom:15px;}
+footer p{font-size:1.1rem;font-weight:300;}
+/* Thiết kế tương thích hoàn hảo cho điện thoại (Responsive Mobile) */
+@media (max-width: 768px){nav{gap:15px;padding:15px;}
+nav a{font-size:0.65rem;letter-spacing:1px;}
+.hero h1{font-size:2.8rem;}
+section{padding:80px 20px;}
+.story-grid{flex-direction:column;gap:40px;}
+.story-img, .story-content{width:100%;text-align:center;}
+.story-img{height:350px;}
+.event-card{width:100%;padding:40px 25px;}
+.rsvp-box{padding:40px 25px;}
+}
 /* Hiệu ứng trái tim bay */
-.floating-heart {
-    position: fixed;
-    bottom: -40px;
-    z-index: 9998;
-    pointer-events: none;
-    user-select: none;
-    animation: heartFly linear forwards;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08));
+.floating-heart{position:fixed;bottom:-40px;z-index:9998;pointer-events:none;user-select:none;animation:heartFly linear forwards;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.08));}
+@keyframes heartFly{0%{transform:translateY(0) rotate(0deg) scale(0.7);opacity:0;}
+15%{opacity:0.85;}
+80%{opacity:0.7;}
+100%{transform:translateY(-110vh) rotate(35deg) scale(1.2);opacity:0;}
 }
-
-@keyframes heartFly {
-    0% {
-        transform: translateY(0) rotate(0deg) scale(0.7);
-        opacity: 0;
-    }
-    15% {
-        opacity: 0.85;
-    }
-    80% {
-        opacity: 0.7;
-    }
-    100% {
-        transform: translateY(-110vh) rotate(35deg) scale(1.2);
-        opacity: 0;
-    }
-}
-
-         /* Animation chuyển slide sang trái */
-.story-slide.active.slide-next {
-    animation: storySlideNext 0.65s ease forwards;
-}
-
+/* Animation chuyển slide sang trái */
+.story-slide.active.slide-next{animation:storySlideNext 0.65s ease forwards;}
 /* Animation chuyển slide sang phải */
-.story-slide.active.slide-prev {
-    animation: storySlidePrev 0.65s ease forwards;
+.story-slide.active.slide-prev{animation:storySlidePrev 0.65s ease forwards;}
+@keyframes storySlideNext{from{opacity:0;transform:translateX(60px);}
+to{opacity:1;transform:translateX(0);}
 }
-
-@keyframes storySlideNext {
-    from {
-        opacity: 0;
-        transform: translateX(60px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+@keyframes storySlidePrev{from{opacity:0;transform:translateX(-60px);}
+to{opacity:1;transform:translateX(0);}
 }
-
-@keyframes storySlidePrev {
-    from {
-        opacity: 0;
-        transform: translateX(-60px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+/* 3D Carousel - Album ảnh cưới */
+.album-section{background:#f7f6f2;max-width:none;overflow:hidden;}
+.album-carousel{max-width:1100px;margin:0 auto;}
+.album-stage{position:relative;width:100%;height:520px;display:flex;align-items:center;justify-content:center;perspective:1200px;touch-action:pan-y;user-select:none;overflow:visible;}
+.album-card{position:absolute;width:min(42%, 460px);height:auto;aspect-ratio:var(--album-ratio, 3 / 4);padding:0;border:8px solid #fff;background:#fff;box-shadow:0 18px 45px rgba(28, 44, 34, 0.18);cursor:pointer;overflow:hidden;transition:transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;-webkit-tap-highlight-color:transparent;}
+.album-card img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;pointer-events:none;}
+.album-card.is-center{z-index:3;opacity:1;filter:none;transform:translateX(0) translateZ(100px) scale(1);cursor:default;}
+.album-card.is-left{z-index:2;opacity:0.62;filter:brightness(0.72);transform:translateX(-72%) translateZ(-110px) rotateY(25deg) scale(0.78);}
+.album-card.is-right{z-index:2;opacity:0.62;filter:brightness(0.72);transform:translateX(72%) translateZ(-110px) rotateY(-25deg) scale(0.78);}
+.album-card.is-hidden{z-index:1;opacity:0;pointer-events:none;transform:translateZ(-250px) scale(0.5);}
+.album-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px auto 0;}
+.album-dots{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:7px;width:min(420px, 62vw);padding:8px 5px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+.album-dots::-webkit-scrollbar{display:none;}
+.album-dot{flex:0 0 34px;width:34px;height:46px;padding:2px;border:1px solid rgba(197, 168, 128, 0.35);border-radius:4px;background:#fff;box-shadow:0 2px 7px rgba(28, 44, 34, 0.10);opacity:0.58;cursor:pointer;overflow:hidden;transition:flex-basis 0.3s ease, height 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, transform 0.3s ease;}
+.album-dot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px;pointer-events:none;}
+.album-dot.active{flex-basis:42px;height:54px;opacity:1;border:2px solid var(--gold);transform:translateY(-2px);box-shadow:0 4px 12px rgba(197, 168, 128, 0.3);}
+.album-arrow{border:0;background:transparent;color:var(--gold);font:300 30px/1 Arial, sans-serif;cursor:pointer;padding:0 5px;}
+.album-arrow:hover{color:var(--primary);}
+@media (max-width: 768px){.album-stage{height:430px;}
+.album-card{width:min(58%, 390px);border-width:5px;}
+.album-card.is-left{transform:translateX(-68%) translateZ(-100px) rotateY(22deg) scale(0.72);}
+.album-card.is-right{transform:translateX(68%) translateZ(-100px) rotateY(-22deg) scale(0.72);}
 }
-
-
-
-         /* 3D Carousel - Album ảnh cưới */
-         .album-section {
-            background: #f7f6f2;
-            max-width: none;
-            overflow: hidden;
-         }
-         .album-carousel {
-            max-width: 1100px;
-            margin: 0 auto;
-         }
-         .album-stage {
-            position: relative;
-            width: 100%;
-            height: 520px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 1200px;
-            touch-action: pan-y;
-            user-select: none;
-            overflow: visible;
-         }
-         .album-card {
-            position: absolute;
-            width: min(42%, 460px);
-            height: auto;
-            aspect-ratio: var(--album-ratio, 3 / 4);
-            padding: 0;
-            border: 8px solid #fff;
-            background: #fff;
-            box-shadow: 0 18px 45px rgba(28, 44, 34, 0.18);
-            cursor: pointer;
-            overflow: hidden;
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
-            -webkit-tap-highlight-color: transparent;
-         }
-         .album-card img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            background: #fff;
-            pointer-events: none;
-         }
-         .album-card.is-center {
-            z-index: 3;
-            opacity: 1;
-            filter: none;
-            transform: translateX(0) translateZ(100px) scale(1);
-            cursor: default;
-         }
-         .album-card.is-left {
-            z-index: 2;
-            opacity: 0.62;
-            filter: brightness(0.72);
-            transform: translateX(-72%) translateZ(-110px) rotateY(25deg) scale(0.78);
-         }
-         .album-card.is-right {
-            z-index: 2;
-            opacity: 0.62;
-            filter: brightness(0.72);
-            transform: translateX(72%) translateZ(-110px) rotateY(-25deg) scale(0.78);
-         }
-         .album-card.is-hidden {
-            z-index: 1;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateZ(-250px) scale(0.5);
-         }
-         .album-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            margin: 4px auto 0;
-         }
-         .album-dots {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            flex-wrap: nowrap;
-            gap: 7px;
-            width: min(420px, 62vw);
-            padding: 8px 5px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-         }
-         .album-dots::-webkit-scrollbar { display: none; }
-         .album-dot {
-            flex: 0 0 34px;
-            width: 34px;
-            height: 46px;
-            padding: 2px;
-            border: 1px solid rgba(197, 168, 128, 0.35);
-            border-radius: 4px;
-            background: #fff;
-            box-shadow: 0 2px 7px rgba(28, 44, 34, 0.10);
-            opacity: 0.58;
-            cursor: pointer;
-            overflow: hidden;
-            transition: flex-basis 0.3s ease, height 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-         }
-         .album-dot img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 2px;
-            pointer-events: none;
-         }
-         .album-dot.active {
-            flex-basis: 42px;
-            height: 54px;
-            opacity: 1;
-            border: 2px solid var(--gold);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(197, 168, 128, 0.3);
-         }
-         .album-arrow {
-            border: 0; background: transparent; color: var(--gold);
-            font: 300 30px/1 Arial, sans-serif; cursor: pointer; padding: 0 5px;
-         }
-         .album-arrow:hover { color: var(--primary); }
-         @media (max-width: 768px) {
-            .album-stage { height: 430px; }
-            .album-card { width: min(58%, 390px); border-width: 5px; }
-            .album-card.is-left { transform: translateX(-68%) translateZ(-100px) rotateY(22deg) scale(0.72); }
-            .album-card.is-right { transform: translateX(68%) translateZ(-100px) rotateY(-22deg) scale(0.72); }
-         }
-         @media (max-width: 420px) {
-            .album-stage { height: 380px; }
-            .album-card { width: 66%; }
-         }
-
-         /* Xem ảnh giữa ở kích thước toàn màn hình */
-         .album-lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 28px;
-            background: rgba(0, 0, 0, 0.92);
-         }
-         .album-lightbox.is-open { display: flex; }
-         .album-lightbox img {
-            display: block;
-            max-width: 94vw;
-            max-height: 90vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            box-shadow: 0 12px 50px rgba(0,0,0,.35);
-         }
-         .album-lightbox-close {
-            position: absolute;
-            top: 16px;
-            right: 22px;
-            border: 0;
-            background: transparent;
-            color: white;
-            font: 300 38px/1 Arial, sans-serif;
-            cursor: pointer;
-            z-index: 2;
-         }
-         .album-lightbox-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 48px;
-            height: 64px;
-            border: 0;
-            border-radius: 4px;
-            background: rgba(255,255,255,.12);
-            color: #fff;
-            font: 300 48px/1 Arial, sans-serif;
-            cursor: pointer;
-            z-index: 2;
-            transition: background .2s ease;
-         }
-         .album-lightbox-nav:hover { background: rgba(255,255,255,.25); }
-         .album-lightbox-prev { left: 18px; }
-         .album-lightbox-next { right: 18px; }
-         @media (max-width: 600px) {
-            .album-lightbox { padding: 18px 54px; }
-            .album-lightbox-nav { width: 38px; height: 52px; font-size: 38px; }
-            .album-lightbox-prev { left: 8px; }
-            .album-lightbox-next { right: 8px; }
-         }
-
-      </style>
+@media (max-width: 420px){.album-stage{height:380px;}
+.album-card{width:66%;}
+}
+/* Xem ảnh giữa ở kích thước toàn màn hình */
+.album-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:28px;background:rgba(0, 0, 0, 0.92);}
+.album-lightbox.is-open{display:flex;}
+.album-lightbox img{display:block;max-width:94vw;max-height:90vh;width:auto;height:auto;object-fit:contain;box-shadow:0 12px 50px rgba(0,0,0,.35);}
+.album-lightbox-close{position:absolute;top:16px;right:22px;border:0;background:transparent;color:white;font:300 38px/1 Arial, sans-serif;cursor:pointer;z-index:2;}
+.album-lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:4px;background:rgba(255,255,255,.12);color:#fff;font:300 48px/1 Arial, sans-serif;cursor:pointer;z-index:2;transition:background .2s ease;}
+.album-lightbox-nav:hover{background:rgba(255,255,255,.25);}
+.album-lightbox-prev{left:18px;}
+.album-lightbox-next{right:18px;}
+@media (max-width: 600px){.album-lightbox{padding:18px 54px;}
+.album-lightbox-nav{width:38px;height:52px;font-size:38px;}
+.album-lightbox-prev{left:8px;}
+.album-lightbox-next{right:8px;}
+}
+</style>
    </head>
    <body>
       <!-- Nút điều khiển Bật/Tắt nhạc thiết kế ghim cố định ở góc dưới bên phải -->
@@ -972,27 +238,18 @@
             <span id="music-status-icon" style="font-size: 20px">🔇</span>
          </div>
       </div>
-
       <!-- Trình phát nhạc gọi file nội bộ trong máy -->
       <audio id="wedding-audio" loop preload="auto">
          <source src="./Beautiful_In_White.mp3" type="audio/mpeg" />
          Trình duyệt của bạn không hỗ trợ phát âm thanh.
       </audio>
-
       <!-- Thêm một đoạn CSS nhỏ để tạo hiệu ứng xoay đĩa nhạc khi phát bài hát -->
       <style>
-         @keyframes spin {
-            0% {
-               transform: rotate(0deg);
-            }
-            100% {
-               transform: rotate(360deg);
-            }
-         }
-         .music-spinning {
-            animation: spin 3s linear infinite;
-         }
-      </style>
+@keyframes spin{0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+.music-spinning{animation:spin 3s linear infinite;}
+</style>
       <!-- Thanh Menu -->
       <nav>
          <a href="#home">Trang Chủ</a>
@@ -1000,7 +257,6 @@
          <a href="#event">Lễ Cưới</a>
          <a href="#album">Ảnh Cưới</a>
       </nav>
-
       <!-- Trang mở đầu (Hero Section) -->
       <div id="home" class="hero">
          <p class="hero-sub" data-aos="fade-down">The Wedding Celebration of</p>
@@ -1020,7 +276,6 @@
          <div class="hero-date" data-aos="zoom-in" data-aos-delay="600">
             20 . 12 . 2026
          </div>
-
          <!-- Đồng hồ đếm ngược -->
          <div class="countdown" data-aos="fade-up" data-aos-delay="800">
             <div class="countdown-item">
@@ -1041,16 +296,12 @@
             </div>
          </div>
       </div>
-
-      
 <section id="story">
    <div class="section-header" data-aos="fade-up">
       <h2>Our Story</h2>
       <div class="divider"></div>
    </div>
-
    <div class="story-slideshow" data-aos="fade-up">
-
    <div class="story-slide active">
       <img src="./story-1.jpg" alt="Kỷ niệm của An và Hoàn" loading="lazy" decoding="async">
       <div class="story-caption">
@@ -1061,7 +312,6 @@
          </p>
       </div>
    </div>
-
    <div class="story-slide">
       <img src="./story-2.jpg" alt="Kỷ niệm của An và Hoàn" loading="lazy" decoding="async">
       <div class="story-caption">
@@ -1072,7 +322,6 @@
          </p>
       </div>
    </div>
-
    <div class="story-slide">
       <img src="./story-3.jpg" alt="Kỷ niệm của An và Hoàn" loading="lazy" decoding="async">
       <div class="story-caption">
@@ -1083,34 +332,26 @@
          </p>
       </div>
    </div>
-
    <div class="story-controls">
       <button class="story-arrow story-prev" type="button" aria-label="Ảnh trước"
          onclick="changeStorySlide(-1)"
          onpointerdown="event.stopPropagation()" onmousedown="event.stopPropagation()">&#8249;</button>
-
       <div class="story-dots">
          <span class="story-dot active" role="button" tabindex="0" aria-label="Ảnh 1" onclick="showStorySlide(0)"></span>
          <span class="story-dot" role="button" tabindex="0" aria-label="Ảnh 2" onclick="showStorySlide(1)"></span>
          <span class="story-dot" role="button" tabindex="0" aria-label="Ảnh 3" onclick="showStorySlide(2)"></span>
       </div>
-
       <button class="story-arrow story-next" type="button" aria-label="Ảnh tiếp theo"
          onclick="changeStorySlide(1)"
          onpointerdown="event.stopPropagation()" onmousedown="event.stopPropagation()">&#8250;</button>
    </div>
-
 </div>
 </section>
-
-
-
       <section id="event" style="background-color: #f7f6f2">
          <div class="section-header" data-aos="fade-up">
             <h2>Wedding Events</h2>
             <div class="divider"></div>
          </div>
-         
 <div class="event-container">
     <div class="event-card" data-aos="fade-up" data-aos-delay="200">
         <h3>Lễ Vu Quy</h3>
@@ -1133,7 +374,6 @@
             </a>
         </div>
     </div>
-
     <div class="event-card" data-aos="fade-up" data-aos-delay="400">
         <h3>Lễ Tân Hôn</h3>
         <div class="event-time">11:00</div>
@@ -1156,17 +396,14 @@
         </div>
     </div>
 </div>
-
          </div>
       </section>
-
       <!-- Album ảnh cưới: 3D Carousel Slider -->
       <section id="album" class="album-section">
          <div class="section-header" data-aos="fade-up">
             <h2>Pre-wedding</h2>
             <div class="divider"></div>
          </div>
-
          <div class="album-carousel" data-aos="fade-up" aria-label="Album ảnh cưới">
             <div class="album-stage" id="album-stage" aria-label="Danh sách 17 ảnh cưới"></div>
             <div class="album-controls">
@@ -1176,14 +413,12 @@
             </div>
          </div>
       </section>
-
       <div class="album-lightbox" id="album-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh cưới phóng to">
          <button class="album-lightbox-close" id="album-lightbox-close" type="button" aria-label="Đóng">&times;</button>
          <button class="album-lightbox-nav album-lightbox-prev" id="album-lightbox-prev" type="button" aria-label="Ảnh trước">&#8249;</button>
          <img id="album-lightbox-image" src="" alt="Ảnh cưới phóng to">
          <button class="album-lightbox-nav album-lightbox-next" id="album-lightbox-next" type="button" aria-label="Ảnh tiếp theo">&#8250;</button>
       </div>
-
       <section id="rsvp">
          <div class="section-header" data-aos="fade-up">
             <h2>R.S.V.P</h2>
@@ -1203,7 +438,6 @@
                   Để thuận tiện cho việc đón tiếp chu đáo nhất, xin vui lòng
                   phản hồi trước ngày 10.12.2026.
                </p>
-
                <div class="form-group">
                   <label>Danh xưng / Họ tên của bạn</label>
                   <!-- Đã thêm name="hoten" -->
@@ -1214,7 +448,6 @@
                      required
                   />
                </div>
-
                <div class="form-group">
                   <label>Bạn là khách mời của</label>
                   <!-- Đã thêm name="khachcua" -->
@@ -1226,7 +459,6 @@
                      <option value="Cô dâu Hoàn">Cô dâu Hoàn</option>
                   </select>
                </div>
-
                <div class="form-group">
                   <label>Sự hiện diện của bạn</label>
                   <!-- Đã thêm name="thamdu" -->
@@ -1240,12 +472,10 @@
                      </option>
                   </select>
                </div>
-
                <button type="submit" class="btn-gold">Xác Nhận Tham Dự</button>
             </form>
          </div>
       </section>
-
       <section id="gift">
          <div class="section-header" data-aos="fade-up">
             <h2>Wedding Registry</h2>
@@ -1277,7 +507,6 @@
                   <p>CTK: NGO VI AN</p>
                </div>
             </div>
-
             <!-- Khối thông tin Cô Dâu Hoàn -->
             <div class="gift-card" data-aos="fade-up" data-aos-delay="400">
                <h4>Cô Dâu Hoàn</h4>
@@ -1305,17 +534,13 @@
             </div>
          </div>
       </section>
-
       <footer>
          <h3>An & Hoàn</h3>
          <p class="serif-italic">
             Sự hiện diện của bạn là món quà hạnh phúc lớn nhất đối với chúng
             tôi!
          </p>
-      </footer>
-
-      <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-      <script>
+      </footer><script src="https://unpkg.com/aos@next/dist/aos.js"></script><script>
          // Kích hoạt thư viện chuyển động mượt mà AOS
          AOS.init({ duration: 1000, once: true });
 
@@ -1350,8 +575,7 @@
                   "<p style='font-family:Cinzel; font-size:1.2rem; color:var(--gold);'>Our Special Day Has Arrived!</p>";
             }
          }, 1000);
-      </script>
-      <script>
+      </script><script>
          const audio = document.getElementById("wedding-audio");
          const icon = document.getElementById("music-status-icon");
          const btnCircle = document.getElementById("music-btn-circle");
@@ -1413,8 +637,7 @@
          document.addEventListener("mousemove", triggerMusicOnScroll, {
             passive: true,
          });
-      </script>
-      <script>
+      </script><script>
          // Nhớ giữ nguyên link Web App đã lấy từ Google Sheets của bạn vào đây nhé
          const GOOGLE_SHEET_URL =
             "https://script.google.com/macros/s/AKfycbwtTdSTSYXEM6oLW_96CpV7LbZykYcNdGpKF-Qf_Gc1FfZa5AHgVQ4I5bKzEBRH14cdOA/exec";
@@ -1896,6 +1119,5 @@ showStorySlide(0);
             renderAlbum(0);
          })();
 
-      </script>
-   </body>
+      </script>   </body>
 </html>
