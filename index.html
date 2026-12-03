@@ -510,9 +510,21 @@
             border-color: var(--primary);
             color: #fff;
          }
-         .event-directions span {
-            font-size: 1rem;
-            line-height: 1;
+         .event-directions .location-pin {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            display: block;
+            color: #c5a880;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: var(--transition);
+         }
+         .event-directions:hover .location-pin {
+            color: #fff;
          }
 
          /* 4. Form RSVP chuẩn mực */
@@ -1114,7 +1126,10 @@
             <a class="event-directions"
                href="https://maps.app.goo.gl/K7MRqcZqVpygtY137"
                target="_blank" rel="noopener noreferrer">
-               <span aria-hidden="true">↗</span> Chỉ đường
+               <svg class="location-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.6" />
+               </svg> Chỉ đường
             </a>
         </div>
     </div>
@@ -1133,7 +1148,10 @@
             <a class="event-directions"
                href="https://maps.app.goo.gl/JxMdoPZ2jM3AZgdu6"
                target="_blank" rel="noopener noreferrer">
-               <span aria-hidden="true">↗</span> Chỉ đường
+               <svg class="location-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.6" />
+               </svg> Chỉ đường
             </a>
         </div>
     </div>
@@ -1150,7 +1168,7 @@
          </div>
 
          <div class="album-carousel" data-aos="fade-up" aria-label="Album ảnh cưới">
-            <div class="album-stage" id="album-stage" aria-label="Danh sách 10 ảnh cưới"></div>
+            <div class="album-stage" id="album-stage" aria-label="Danh sách 17 ảnh cưới"></div>
             <div class="album-controls">
                <button class="album-arrow" id="album-prev" type="button" aria-label="Ảnh trước">&#8249;</button>
                <div class="album-dots" id="album-dots" aria-label="Chọn ảnh"></div>
@@ -1685,18 +1703,25 @@ showStorySlide(0);
             const dotsContainer = document.getElementById("album-dots");
             if (!stage || !dotsContainer) return;
 
-            // Danh sách 33 ảnh trong thư mục website
+            // Danh sách 17 ảnh album Pre-wedding
             const albumImages = [
-               "HEE05573.jpg",
+               "HEE05647.jpg",
+               "HEE05665.jpg",
+               "HEE05818.jpg",
+               "HEE05922.jpg",
+               "HEE06355.jpg",
                "HEE06448.jpg",
                "HEE06491.jpg",
+               "HEE06528.jpg",
                "HEE06546.jpg",
+               "HEE06614.jpg",
                "HEE06803.jpg",
-               "HEE06841.jpg",
-               "HEE07297.jpg",
-               "HEE05922.jpg",
-               "HEE05955.jpg",
-               "HEE06174.jpg"
+               "HEE07112.jpg",
+               "HEE07126.jpg",
+               "HEE07211.jpg",
+               "HEE07647.jpg",
+               "HEE07659.jpg",
+               "HEE07734.jpg"
             ];
 
             albumImages.forEach((filename, index) => {
