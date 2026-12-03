@@ -3,7 +3,7 @@
    <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>An ❤️ Hoàn - We're getting married</title>
+      <title>We're getting married</title>
       <!-- VỊ TRÍ CHÈN: Hãy dán đoạn code trái tim vào ngay đây -->
       <link
          rel="icon"
@@ -1052,7 +1052,7 @@
    <div class="story-slideshow" data-aos="fade-up">
 
    <div class="story-slide active">
-      <img src="./story-1.jpg" alt="Kỷ niệm của An và Hoàn">
+      <img src="./story-1.jpg" alt="Kỷ niệm của An và Hoàn" loading="lazy" decoding="async">
       <div class="story-caption">
          <h3>Hành Trình Gắn Kết</h3>
          <p>
@@ -1063,7 +1063,7 @@
    </div>
 
    <div class="story-slide">
-      <img src="./story-2.jpg" alt="Kỷ niệm của An và Hoàn">
+      <img src="./story-2.jpg" alt="Kỷ niệm của An và Hoàn" loading="lazy" decoding="async">
       <div class="story-caption">
          <h3>Những Khoảnh Khắc Đáng Nhớ</h3>
          <p>
@@ -1074,7 +1074,7 @@
    </div>
 
    <div class="story-slide">
-      <img src="./story-3.jpg" alt="Kỷ niệm của An và Hoàn">
+      <img src="./story-3.jpg" alt="Kỷ niệm của An và Hoàn" loading="lazy" decoding="async">
       <div class="story-caption">
          <h3>Cùng Nhau Đi Tiếp</h3>
          <p>
@@ -1260,6 +1260,8 @@
                   <img
                      src="https://sepay.vn"
                      alt="Mã QR Chú Rể An"
+                     loading="lazy"
+                     decoding="async"
                      style="
                         max-width: 100%;
                         height: auto;
@@ -1284,6 +1286,8 @@
                   <img
                      src="https://sepay.vn"
                      alt="Mã QR Cô Dâu Hoàn"
+                     loading="lazy"
+                     decoding="async"
                      style="
                         max-width: 100%;
                         height: auto;
@@ -1732,8 +1736,10 @@ showStorySlide(0);
                card.setAttribute("aria-label", `Xem ảnh ${index + 1}: ${filename}`);
 
                const image = document.createElement("img");
-               image.src = `./${filename}`;
+               image.dataset.src = `./${filename}`;
                image.alt = filename;
+               image.loading = "lazy";
+               image.decoding = "async";
                image.draggable = false;
                card.appendChild(image);
                stage.appendChild(card);
@@ -1757,6 +1763,14 @@ showStorySlide(0);
             const cards = Array.from(stage.querySelectorAll(".album-card"));
             const dots = Array.from(dotsContainer.querySelectorAll(".album-dot"));
             let activeAlbumIndex = 0;
+
+            function loadAlbumCardImage(index) {
+               const card = cards[index];
+               const image = card && card.querySelector("img");
+               if (!image || image.src || !image.dataset.src) return;
+               image.src = image.dataset.src;
+               image.addEventListener("load", fitAlbumFramesToImages, { once: true });
+            }
 
             function fitAlbumFramesToImages() {
                let tallestCard = 0;
@@ -1786,6 +1800,10 @@ showStorySlide(0);
 
             function renderAlbum(index) {
                activeAlbumIndex = (index + cards.length) % cards.length;
+               // Chỉ tải ảnh đang xem và hai ảnh kề bên; các ảnh còn lại chờ đến lượt.
+               loadAlbumCardImage(activeAlbumIndex);
+               loadAlbumCardImage((activeAlbumIndex - 1 + cards.length) % cards.length);
+               loadAlbumCardImage((activeAlbumIndex + 1) % cards.length);
                cards.forEach((card, i) => {
                   card.classList.remove("is-center", "is-left", "is-right", "is-hidden");
                   const offset = (i - activeAlbumIndex + cards.length) % cards.length;
@@ -1814,9 +1832,10 @@ showStorySlide(0);
 
             function updateAlbumLightbox(index) {
                lightboxAlbumIndex = (index + cards.length) % cards.length;
+               loadAlbumCardImage(lightboxAlbumIndex);
                const image = cards[lightboxAlbumIndex].querySelector("img");
                if (!image) return;
-               lightboxImage.src = image.src;
+               lightboxImage.src = image.src || image.dataset.src || "";
                lightboxImage.alt = image.alt || "Ảnh cưới phóng to";
             }
 
