@@ -608,6 +608,8 @@ showStorySlide(0);
             const cache = new Map();
             let albumStarted = false, requestedAlbumIndex = 0, carouselToken = 0;
             let queue = [], running = 0;
+            const backgroundFetched = new Set();
+            let backgroundScheduled = false, backgroundBusy = false;
             const carouselStatus = document.createElement('div');
             carouselStatus.setAttribute('role','status');
             carouselStatus.style.cssText='text-align:center;color:#a78c64;font-size:13px;min-height:0';
@@ -615,7 +617,7 @@ showStorySlide(0);
             function pump() {
                while(running < 2 && queue.length) {
                   const job=queue.shift(); running++;
-                  job.run().finally(()=>{running--;pump();});
+                  job.run().finally(()=>{running--;pump();scheduleBackgroundAlbum();});
                }
             }
             function loadAlbumCardImage(index, priority=false) {
@@ -641,6 +643,7 @@ showStorySlide(0);
                            });
                            if(!image.naturalWidth)throw Error('Image unavailable');
                            cards[index].style.setProperty('--album-ratio',`${image.naturalWidth} / ${image.naturalHeight}`);
+                           backgroundFetched.add(index);
                            resolve(image);return;
                         }catch(e){image.removeAttribute('src');if(attempt===0)await new Promise(r=>setTimeout(r,350));}
                      }
@@ -840,14 +843,43 @@ cards.forEach((card, i) => card.addEventListener("click", () => {
             },true);
 
             commitAlbum(0);
-            // Warm the five opening carousel photos after the main page finishes loading.
-            // Reuse the existing queue/cache; never start a second loader.
+            // Warm visible neighbours first, then cache remaining compressed files.
+            // Background fetches share the two-slot loader and never create Image objects.
+            let backgroundEnabled = false;
+            const backgroundAttempted = new Set();
+            function scheduleBackgroundAlbum() {
+               if (!backgroundEnabled || backgroundScheduled || backgroundBusy || document.hidden || running || queue.length) return;
+               if (navigator.connection?.saveData) return;
+               if (albumImages.every((_,i)=>backgroundFetched.has(i)||backgroundAttempted.has(i))) return;
+               backgroundScheduled = true;
+               setTimeout(()=>{
+                  const run=()=>{backgroundScheduled=false;runBackgroundAlbum();};
+                  if ('requestIdleCallback' in window) requestIdleCallback(run,{timeout:1800});
+                  else run();
+               },350);
+            }
+            async function runBackgroundAlbum() {
+               if (backgroundBusy || document.hidden || running || queue.length || navigator.connection?.saveData) return;
+               const index=albumImages.findIndex((_,i)=>!backgroundFetched.has(i)&&!backgroundAttempted.has(i));
+               if(index<0)return;
+               backgroundAttempted.add(index);
+               backgroundBusy=true;running++;
+               const controller=new AbortController();
+               const timer=setTimeout(()=>controller.abort(),15000);
+               try {
+                  const response=await fetch(cards[index].querySelector('img').dataset.src,{cache:'force-cache',priority:'low',signal:controller.signal});
+                  if(response.ok){await response.arrayBuffer();backgroundFetched.add(index);}
+               }catch(error){/* Foreground loader can still retry. */}
+               finally{clearTimeout(timer);running--;backgroundBusy=false;pump();scheduleBackgroundAlbum();}
+            }
             async function preloadInitialAlbum() {
                for (const index of nearby(0)) {
                   if (albumStarted || lightbox.classList.contains('is-open')) break;
                   try { await loadAlbumCardImage(index); }
                   catch (error) { /* Visible carousel can retry. */ }
                }
+               backgroundEnabled=true;
+               scheduleBackgroundAlbum();
             }
             function scheduleInitialAlbum() {
                if ('requestIdleCallback' in window) {
@@ -856,6 +888,7 @@ cards.forEach((card, i) => card.addEventListener("click", () => {
                   setTimeout(preloadInitialAlbum, 300);
                }
             }
+            document.addEventListener('visibilitychange',scheduleBackgroundAlbum);
             if (document.readyState === 'complete') scheduleInitialAlbum();
             else window.addEventListener('load', scheduleInitialAlbum, {once:true});
             if ('IntersectionObserver' in window) {
