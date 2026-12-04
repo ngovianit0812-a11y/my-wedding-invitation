@@ -175,11 +175,7 @@ to{opacity:1;transform:translateX(0);}
 .album-card.is-right{z-index:2;opacity:0.62;filter:brightness(0.72);transform:translateX(72%) translateZ(-110px) rotateY(-25deg) scale(0.78);}
 .album-card.is-hidden{z-index:1;opacity:0;pointer-events:none;transform:translateZ(-250px) scale(0.5);}
 .album-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px auto 0;}
-.album-dots{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 0;}
-.album-dot{flex:0 0 36px;width:36px;height:48px;padding:2px;border:2px solid transparent;border-radius:3px;background:#fff;cursor:pointer;overflow:hidden;}
-.album-dot img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;}
-.album-dot.active{border-color:var(--gold);}
-@media(max-width:360px){.album-controls{gap:8px;}.album-dots{gap:3px;}}
+.album-counter{min-width:80px;text-align:center;color:var(--primary);font-family:"Montserrat", sans-serif;font-size:0.8rem;letter-spacing:2px;font-variant-numeric:tabular-nums;}
 .album-arrow{border:0;background:transparent;color:var(--gold);font:300 30px/1 Arial, sans-serif;cursor:pointer;padding:0 5px;}
 .album-arrow:hover{color:var(--primary);}
 @media (max-width: 768px){.album-stage{height:430px;}
@@ -408,7 +404,7 @@ to{opacity:1;transform:translateX(0);}
             <div class="album-stage" id="album-stage" aria-label="Danh sách 13 ảnh cưới"></div>
             <div class="album-controls">
                <button class="album-arrow" id="album-prev" type="button" aria-label="Ảnh trước">&#8249;</button>
-               <div class="album-dots" id="album-dots" aria-label="Chọn ảnh"></div>
+               <span class="album-counter" id="album-counter" aria-live="polite">01 / 13</span>
                <button class="album-arrow" id="album-next" type="button" aria-label="Ảnh tiếp theo">&#8250;</button>
             </div>
          </div>
@@ -915,8 +911,8 @@ showStorySlide(0);
          // Điều khiển 3D Carousel cho Album ảnh cưới
          (() => {
             const stage = document.getElementById("album-stage");
-            const dotsContainer = document.getElementById("album-dots");
-            if (!stage || !dotsContainer) return;
+            const counter = document.getElementById("album-counter");
+            if (!stage || !counter) return;
 
             // Danh sách 13 ảnh album Pre-wedding
             const albumImages = [
@@ -954,23 +950,6 @@ showStorySlide(0);
             });
 
             const cards = Array.from(stage.querySelectorAll(".album-card"));
-            const dots = Array.from({length: 5}, () => {
-               const dot = document.createElement("button");
-               dot.className = "album-dot";
-               dot.type = "button";
-               const thumbnail = document.createElement("img");
-               thumbnail.alt = "";
-               thumbnail.loading = "lazy";
-               thumbnail.decoding = "async";
-               thumbnail.draggable = false;
-               thumbnail.addEventListener("error", () => {
-                  const fallback = thumbnail.dataset.fallback;
-                  if (fallback && thumbnail.getAttribute("src") !== fallback) thumbnail.src = fallback;
-               });
-               dot.appendChild(thumbnail);
-               dotsContainer.appendChild(dot);
-               return dot;
-            });
             let activeAlbumIndex = 0;
 
             function loadAlbumCardImage(index) {
@@ -1022,20 +1001,7 @@ showStorySlide(0);
                   else card.classList.add("is-hidden");
                   card.setAttribute("aria-pressed", i === activeAlbumIndex ? "true" : "false");
                });
-               const start = Math.max(0, Math.min(activeAlbumIndex - 2, cards.length - dots.length));
-               dots.forEach((dot, i) => {
-                  const index = start + i;
-                  const filename = albumImages[index];
-                  const thumbnail = dot.querySelector("img");
-                  if (dot.dataset.index !== String(index)) {
-                     dot.dataset.index = String(index);
-                     thumbnail.dataset.fallback = `./${filename}`;
-                     thumbnail.src = `./${filename.replace(/\.webp$/i, "-thumb.webp")}`;
-                     dot.setAttribute("aria-label", `Chọn ảnh ${index + 1}`);
-                  }
-                  dot.classList.toggle("active", index === activeAlbumIndex);
-                  dot.setAttribute("aria-pressed", String(index === activeAlbumIndex));
-               });
+               counter.textContent = `${String(activeAlbumIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
             }
 
             document.getElementById("album-prev").addEventListener("click", () => renderAlbum(activeAlbumIndex - 1));
@@ -1077,7 +1043,6 @@ showStorySlide(0);
                if (i === activeAlbumIndex) openAlbumLightbox(i);
                else renderAlbum(i);
             }));
-            dots.forEach(dot => dot.addEventListener("click", () => renderAlbum(Number(dot.dataset.index))));
             closeLightboxButton.addEventListener("click", closeAlbumLightbox);
             lightboxPrevButton.addEventListener("click", () => changeLightboxImage(-1));
             lightboxNextButton.addEventListener("click", () => changeLightboxImage(1));
