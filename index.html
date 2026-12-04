@@ -274,7 +274,7 @@ to{opacity:1;transform:translateX(0);}
             Hoàn
          </h1>
          <div class="hero-date" data-aos="zoom-in" data-aos-delay="600">
-            20 . 12 . 2026
+            03 . 01 . 2027
          </div>
          <!-- Đồng hồ đếm ngược -->
          <div class="countdown" data-aos="fade-up" data-aos-delay="800">
@@ -405,7 +405,7 @@ to{opacity:1;transform:translateX(0);}
             <div class="divider"></div>
          </div>
          <div class="album-carousel" data-aos="fade-up" aria-label="Album ảnh cưới">
-            <div class="album-stage" id="album-stage" aria-label="Danh sách 17 ảnh cưới"></div>
+            <div class="album-stage" id="album-stage" aria-label="Danh sách 10 ảnh cưới"></div>
             <div class="album-controls">
                <button class="album-arrow" id="album-prev" type="button" aria-label="Ảnh trước">&#8249;</button>
                <div class="album-dots" id="album-dots" aria-label="Chọn ảnh"></div>
@@ -544,8 +544,8 @@ to{opacity:1;transform:translateX(0);}
          // Kích hoạt thư viện chuyển động mượt mà AOS
          AOS.init({ duration: 1000, once: true });
 
-         // Thiết lập đồng hồ đếm ngược (Mục tiêu 20/12/2026)
-         const targetDate = new Date("Dec 20, 2026 09:00:00").getTime();
+         // Thiết lập đồng hồ đếm ngược (Mục tiêu 03/01/2027 - 11:00)
+         const targetDate = new Date("Jan 3, 2027 11:00:00").getTime();
 
          const countdownFunc = setInterval(function () {
             const now = new Date().getTime();
@@ -701,10 +701,7 @@ function createFloatingHeart() {
         rect.top < window.innerHeight && rect.bottom > 0;
 
     if (!isInStory) {
-        // Xóa những trái tim còn sót khi rời khỏi Our Story
-        document.querySelectorAll(".floating-heart").forEach(heart => {
-            heart.remove();
-        });
+        // Ngừng tạo trái tim mới; các trái tim đã thả tự bay hết animation rồi tự xóa.
         return;
     }
 
@@ -848,15 +845,6 @@ if (storySection) {
 let touchStartX = 0;
 let touchEndX = 0;
 
-         // Vuốt sang trái: chuyển ảnh tiếp theo
-if (touchEndX < touchStartX - 50) {
-    showStorySlide(currentStorySlide + 1, "next");
-}
-         // Vuốt sang phải: quay lại ảnh trước
-if (touchEndX > touchStartX + 50) {
-    showStorySlide(currentStorySlide - 1, "prev");
-}
-
 if (storySlideshow) {
    storySlideshow.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].screenX;
@@ -930,25 +918,21 @@ showStorySlide(0);
             const dotsContainer = document.getElementById("album-dots");
             if (!stage || !dotsContainer) return;
 
-            // Danh sách 17 ảnh album Pre-wedding
+            // Danh sách 13 ảnh album Pre-wedding
             const albumImages = [
-               "HEE05647.jpg",
-               "HEE05665.jpg",
-               "HEE05818.jpg",
-               "HEE05922.jpg",
-               "HEE06355.jpg",
-               "HEE06448.jpg",
-               "HEE06491.jpg",
-               "HEE06528.jpg",
-               "HEE06546.jpg",
-               "HEE06614.jpg",
-               "HEE06803.jpg",
-               "HEE07112.jpg",
-               "HEE07126.jpg",
-               "HEE07211.jpg",
-               "HEE07647.jpg",
-               "HEE07659.jpg",
-               "HEE07734.jpg"
+               "AH1.webp",
+               "AH2.webp",
+               "AH3.webp",
+               "AH4.webp",
+               "AH5.webp",
+               "AH6.webp",
+               "AH7.webp",
+               "AH8.webp",
+               "AH9.webp",
+               "AH10.webp",
+               "AH11.webp",
+               "AH12.webp",
+               "AH13.webp"
             ];
 
             albumImages.forEach((filename, index) => {
