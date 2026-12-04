@@ -651,13 +651,21 @@ showStorySlide(0);
                promise.catch(()=>{if(cache.get(index)===promise)cache.delete(index);});
                return promise;
             }
-            function warmAlbum(index) {
-               const keep=new Set([index,normalize(index-1),normalize(index+1),activeAlbumIndex,normalize(activeAlbumIndex-1),normalize(activeAlbumIndex+1)]);
-               queue=queue.filter(j=>{if(keep.has(j.index))return true;j.reject(Error('Superseded'));return false;});
-               for(const [i,p] of cache) if(!keep.has(i)) p.then(img=>{if(!wanted(i)&&cache.get(i)===p){img.removeAttribute('src');cache.delete(i);}}).catch(()=>{});
-               for(const offset of [-1,1])loadAlbumCardImage(index+offset).catch(()=>{});
+            const nearby = index => [0,1,-1,2,-2].map(d=>normalize(index+d));
+            function ready(index) {
+               const img=cards[normalize(index)].querySelector('img');
+               return img.complete && img.naturalWidth>0 && img.hasAttribute('src');
             }
-            function wanted(i){return [activeAlbumIndex,requestedAlbumIndex,lightboxAlbumIndex,displayedIndex].some(n=>Math.abs((i-n+cards.length)%cards.length)<=1||(i-n+cards.length)%cards.length===cards.length-1);}
+            function wanted(i) {
+               const full=lightbox.classList.contains('is-open');
+               return nearby(full?lightboxAlbumIndex:requestedAlbumIndex).includes(i) ||
+                  i===(full?displayedIndex:activeAlbumIndex);
+            }
+            function warmAlbum(index) {
+               queue=queue.filter(j=>{if(wanted(j.index))return true;j.reject(Error('Superseded'));return false;});
+               for(const [i,p] of cache) if(!wanted(i)) p.then(img=>{if(!wanted(i)&&cache.get(i)===p){img.removeAttribute('src');cache.delete(i);}}).catch(()=>{});
+               for(const i of nearby(index))loadAlbumCardImage(i).catch(()=>{});
+            }
 
             function fitAlbumFrame() {
                const card = cards[activeAlbumIndex];
@@ -672,16 +680,18 @@ showStorySlide(0);
             }
             window.addEventListener("resize", fitAlbumFrame);
 
-            let carouselBusy=false, carouselTimer;
+            let carouselBusy=false, carouselTimer, lastCarouselCommit=-Infinity;
             function renderAlbum(index) {
                albumStarted=true;requestedAlbumIndex=normalize(index);
-               clearTimeout(carouselTimer);carouselTimer=setTimeout(runCarousel,250);
+               clearTimeout(carouselTimer);
+               const delay=ready(requestedAlbumIndex)?Math.max(0,200-(performance.now()-lastCarouselCommit)):250;
+               if(delay===0)runCarousel();else carouselTimer=setTimeout(runCarousel,delay);
             }
             async function runCarousel(){
                if(carouselBusy||lightbox.classList.contains('is-open'))return;
                carouselBusy=true;const target=requestedAlbumIndex;
-               carouselStatus.textContent='Đang tải ảnh…';
-               try{await loadAlbumCardImage(target,true);if(target===requestedAlbumIndex){commitAlbum(target);warmAlbum(target);carouselStatus.textContent='';}}
+               carouselStatus.textContent=ready(target)?'':'Đang tải ảnh…';
+               try{await loadAlbumCardImage(target,true);if(target===requestedAlbumIndex&&!lightbox.classList.contains('is-open')){commitAlbum(target);lastCarouselCommit=performance.now();warmAlbum(target);carouselStatus.textContent='';}}
                catch(e){carouselStatus.textContent='Không tải được ảnh. Hãy thử lại.';}
                finally{carouselBusy=false;if(target!==requestedAlbumIndex)renderAlbum(requestedAlbumIndex);}
             }
@@ -760,19 +770,21 @@ showStorySlide(0);
              const status = document.createElement('span');
              status.style.cssText='position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:white;background:#0009;padding:8px 14px;border-radius:20px;z-index:3;pointer-events:none;font:14px Arial';
              status.hidden=true;lightbox.append(status);
-             let fullBusy=false, fullTimer;
+             let fullBusy=false, fullTimer, lastFullCommit=-Infinity;
              function updateAlbumLightbox(index){
-                lightboxAlbumIndex=normalize(index);clearTimeout(fullTimer);fullTimer=setTimeout(runFull,250);
+                lightboxAlbumIndex=normalize(index);clearTimeout(fullTimer);
+                const delay=ready(lightboxAlbumIndex)?Math.max(0,200-(performance.now()-lastFullCommit)):250;
+                if(delay===0)runFull();else fullTimer=setTimeout(runFull,delay);
              }
              async function runFull(){
                 if(fullBusy||!lightbox.classList.contains('is-open'))return;
                 fullBusy=true;const token=requestId,target=lightboxAlbumIndex;
-                status.textContent='Đang tải ảnh…';status.hidden=false;
+                status.textContent='Đang tải ảnh…';status.hidden=ready(target);
                 try{
                    const source=await loadAlbumCardImage(target,true);
                    if(token!==requestId||target!==lightboxAlbumIndex||!lightbox.classList.contains('is-open'))return;
                    lightboxImage.src=source.src;lightboxImage.alt=albumImages[target];
-                   displayedIndex=target;resetZoom();status.hidden=true;warmAlbum(target);
+                   displayedIndex=target;lastFullCommit=performance.now();resetZoom();status.hidden=true;warmAlbum(target);
                 }catch(e){if(token===requestId)status.textContent='Không tải được ảnh. Hãy thử ảnh khác.';}
                 finally{fullBusy=false;if(lightbox.classList.contains('is-open')&&(token!==requestId||target!==lightboxAlbumIndex))updateAlbumLightbox(lightboxAlbumIndex);}
              }
@@ -828,6 +840,24 @@ cards.forEach((card, i) => card.addEventListener("click", () => {
             },true);
 
             commitAlbum(0);
+            // Warm the five opening carousel photos after the main page finishes loading.
+            // Reuse the existing queue/cache; never start a second loader.
+            async function preloadInitialAlbum() {
+               for (const index of nearby(0)) {
+                  if (albumStarted || lightbox.classList.contains('is-open')) break;
+                  try { await loadAlbumCardImage(index); }
+                  catch (error) { /* Visible carousel can retry. */ }
+               }
+            }
+            function scheduleInitialAlbum() {
+               if ('requestIdleCallback' in window) {
+                  window.requestIdleCallback(preloadInitialAlbum, {timeout: 1500});
+               } else {
+                  setTimeout(preloadInitialAlbum, 300);
+               }
+            }
+            if (document.readyState === 'complete') scheduleInitialAlbum();
+            else window.addEventListener('load', scheduleInitialAlbum, {once:true});
             if ('IntersectionObserver' in window) {
                const observer = new IntersectionObserver(entries=>{
                   if(entries.some(entry=>entry.isIntersecting)) {
