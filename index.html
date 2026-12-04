@@ -175,11 +175,11 @@ to{opacity:1;transform:translateX(0);}
 .album-card.is-right{z-index:2;opacity:0.62;filter:brightness(0.72);transform:translateX(72%) translateZ(-110px) rotateY(-25deg) scale(0.78);}
 .album-card.is-hidden{z-index:1;opacity:0;pointer-events:none;transform:translateZ(-250px) scale(0.5);}
 .album-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px auto 0;}
-.album-dots{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:7px;width:min(420px, 62vw);padding:8px 5px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
-.album-dots::-webkit-scrollbar{display:none;}
-.album-dot{flex:0 0 34px;width:34px;height:46px;padding:2px;border:1px solid rgba(197, 168, 128, 0.35);border-radius:4px;background:#fff;box-shadow:0 2px 7px rgba(28, 44, 34, 0.10);opacity:0.58;cursor:pointer;overflow:hidden;transition:flex-basis 0.3s ease, height 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, transform 0.3s ease;}
-.album-dot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px;pointer-events:none;}
-.album-dot.active{flex-basis:42px;height:54px;opacity:1;border:2px solid var(--gold);transform:translateY(-2px);box-shadow:0 4px 12px rgba(197, 168, 128, 0.3);}
+.album-dots{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 0;}
+.album-dot{flex:0 0 36px;width:36px;height:48px;padding:2px;border:2px solid transparent;border-radius:3px;background:#fff;cursor:pointer;overflow:hidden;}
+.album-dot img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;}
+.album-dot.active{border-color:var(--gold);}
+@media(max-width:360px){.album-controls{gap:8px;}.album-dots{gap:3px;}}
 .album-arrow{border:0;background:transparent;color:var(--gold);font:300 30px/1 Arial, sans-serif;cursor:pointer;padding:0 5px;}
 .album-arrow:hover{color:var(--primary);}
 @media (max-width: 768px){.album-stage{height:430px;}
@@ -405,7 +405,7 @@ to{opacity:1;transform:translateX(0);}
             <div class="divider"></div>
          </div>
          <div class="album-carousel" data-aos="fade-up" aria-label="Album ảnh cưới">
-            <div class="album-stage" id="album-stage" aria-label="Danh sách 10 ảnh cưới"></div>
+            <div class="album-stage" id="album-stage" aria-label="Danh sách 13 ảnh cưới"></div>
             <div class="album-controls">
                <button class="album-arrow" id="album-prev" type="button" aria-label="Ảnh trước">&#8249;</button>
                <div class="album-dots" id="album-dots" aria-label="Chọn ảnh"></div>
@@ -951,24 +951,26 @@ showStorySlide(0);
                card.appendChild(image);
                stage.appendChild(card);
 
-               const dot = document.createElement("button");
-               dot.className = index === 0 ? "album-dot active" : "album-dot";
-               dot.type = "button";
-               dot.dataset.index = String(index);
-               dot.setAttribute("aria-label", `Chọn ảnh ${index + 1}: ${filename}`);
-               dot.title = filename;
-
-               const thumbnail = document.createElement("img");
-               thumbnail.src = `./${filename}`;
-               thumbnail.alt = "";
-               thumbnail.loading = "lazy";
-               thumbnail.draggable = false;
-               dot.appendChild(thumbnail);
-               dotsContainer.appendChild(dot);
             });
 
             const cards = Array.from(stage.querySelectorAll(".album-card"));
-            const dots = Array.from(dotsContainer.querySelectorAll(".album-dot"));
+            const dots = Array.from({length: 5}, () => {
+               const dot = document.createElement("button");
+               dot.className = "album-dot";
+               dot.type = "button";
+               const thumbnail = document.createElement("img");
+               thumbnail.alt = "";
+               thumbnail.loading = "lazy";
+               thumbnail.decoding = "async";
+               thumbnail.draggable = false;
+               thumbnail.addEventListener("error", () => {
+                  const fallback = thumbnail.dataset.fallback;
+                  if (fallback && thumbnail.getAttribute("src") !== fallback) thumbnail.src = fallback;
+               });
+               dot.appendChild(thumbnail);
+               dotsContainer.appendChild(dot);
+               return dot;
+            });
             let activeAlbumIndex = 0;
 
             function loadAlbumCardImage(index) {
@@ -1020,17 +1022,19 @@ showStorySlide(0);
                   else card.classList.add("is-hidden");
                   card.setAttribute("aria-pressed", i === activeAlbumIndex ? "true" : "false");
                });
+               const start = Math.max(0, Math.min(activeAlbumIndex - 2, cards.length - dots.length));
                dots.forEach((dot, i) => {
-                  dot.classList.toggle("active", i === activeAlbumIndex);
-                  if (i === activeAlbumIndex) {
-                     dotsContainer.scrollTo({
-                         left: dotsContainer.scrollLeft
-                            + dot.getBoundingClientRect().left
-                            - dotsContainer.getBoundingClientRect().left
-                            - (dotsContainer.clientWidth - dot.offsetWidth) / 2,
-                         behavior: "smooth"
-                      });
+                  const index = start + i;
+                  const filename = albumImages[index];
+                  const thumbnail = dot.querySelector("img");
+                  if (dot.dataset.index !== String(index)) {
+                     dot.dataset.index = String(index);
+                     thumbnail.dataset.fallback = `./${filename}`;
+                     thumbnail.src = `./${filename.replace(/\.webp$/i, "-thumb.webp")}`;
+                     dot.setAttribute("aria-label", `Chọn ảnh ${index + 1}`);
                   }
+                  dot.classList.toggle("active", index === activeAlbumIndex);
+                  dot.setAttribute("aria-pressed", String(index === activeAlbumIndex));
                });
             }
 
@@ -1073,7 +1077,7 @@ showStorySlide(0);
                if (i === activeAlbumIndex) openAlbumLightbox(i);
                else renderAlbum(i);
             }));
-            dots.forEach((dot, i) => dot.addEventListener("click", () => renderAlbum(i)));
+            dots.forEach(dot => dot.addEventListener("click", () => renderAlbum(Number(dot.dataset.index))));
             closeLightboxButton.addEventListener("click", closeAlbumLightbox);
             lightboxPrevButton.addEventListener("click", () => changeLightboxImage(-1));
             lightboxNextButton.addEventListener("click", () => changeLightboxImage(1));
