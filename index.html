@@ -1023,7 +1023,13 @@ showStorySlide(0);
                dots.forEach((dot, i) => {
                   dot.classList.toggle("active", i === activeAlbumIndex);
                   if (i === activeAlbumIndex) {
-                     dot.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                     dotsContainer.scrollTo({
+                         left: dotsContainer.scrollLeft
+                            + dot.getBoundingClientRect().left
+                            - dotsContainer.getBoundingClientRect().left
+                            - (dotsContainer.clientWidth - dot.offsetWidth) / 2,
+                         behavior: "smooth"
+                      });
                   }
                });
             }
