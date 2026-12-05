@@ -1,1 +1,0 @@
-Upload index.html, thumbnail.jpg, assets/ and AH*.webp to the existing GitHub Pages folder. Keep existing anh-cuoi-cua-chung-minh.jpg and Beautiful_In_White.mp3 (not supplied). Set absolute OG and Twitter image URLs in index.html.
