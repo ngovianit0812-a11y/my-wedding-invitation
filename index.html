@@ -37,7 +37,7 @@
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       <link
-         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;400;500&display=swap"
+         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;400;500&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
          rel="stylesheet"
       />
       <!-- Nhúng thư viện hiệu ứng cuộn trang Animate On Scroll (AOS) -->
@@ -51,7 +51,7 @@
 --transition:all 0.5s cubic-bezier(0.25, 1, 0.5, 1);}
 /* Khởi tạo CSS Reset cơ bản */
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:"Cormorant Garamond", serif;background-color:#fbfbfa;color:var(--text-dark);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body{font-family:"Noto Serif", serif;background-color:#fbfbfa;color:var(--text-dark);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 /* Cấu trúc Tiêu đề nghệ thuật */
 h1, h2, h3, h4{font-family:"Cinzel", serif;font-weight:400;letter-spacing:2px;color:var(--primary);}
 .serif-italic{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:400;}
@@ -83,9 +83,16 @@ section{padding:120px 24px;max-width:1100px;margin:0 auto;text-align:center;}
 .story-slideshow{max-width:900px;margin:30px auto 0;background:var(--gold-light);border:1px solid var(--gold);border-radius:8px;overflow:hidden;touch-action:pan-y;cursor:grab}
 .passport-header{background:var(--primary);color:var(--gold);text-align:center;padding:18px 12px;font-family:Cinzel,serif;letter-spacing:3px;font-size:1rem}
 .passport-header small{display:block;font-family:Montserrat,sans-serif;font-size:.65rem;letter-spacing:2px;margin-top:6px;color:#e8dac5}
-.passport-pages{display:grid;padding:18px;gap:0}
-.story-slide{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;visibility:hidden;opacity:0;pointer-events:none;min-width:0;background:#fffdf8;border:1px solid #dfd2be}
-.story-slide.active{visibility:visible;opacity:1;pointer-events:auto;animation:passportFade .28s ease-out}
+.passport-pages{display:grid;padding:18px;gap:0;perspective:1800px;transform-style:preserve-3d}
+.story-slide{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;visibility:hidden;opacity:0;pointer-events:none;min-width:0;background:#fffdf8;border:1px solid #dfd2be;backface-visibility:hidden;transform-style:preserve-3d;transform-origin:left center;box-shadow:inset 5px 0 10px rgba(72,55,32,.07)}
+.story-slide.active{visibility:visible;opacity:1;pointer-events:auto;animation:passportPageNext 1.05s cubic-bezier(.22,.72,.25,1) both;transform-origin:left center}
+.story-slide.active.turn-prev{animation-name:passportPagePrev;transform-origin:right center}
+.story-slide.active.turn-first{animation:none}
+.story-slide:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(48,39,25,.14),transparent 18%,transparent 82%,rgba(48,39,25,.08));}
+.story-slide.active:not(.turn-first):after{animation:passportPageShade 1.05s ease both}
+@keyframes passportPageNext{0%{transform:rotateY(-78deg);opacity:.35;filter:brightness(.78)}55%{transform:rotateY(8deg);opacity:1;filter:brightness(1.04)}100%{transform:rotateY(0);opacity:1;filter:brightness(1)}}
+@keyframes passportPagePrev{0%{transform:rotateY(78deg);opacity:.35;filter:brightness(.78)}55%{transform:rotateY(-8deg);opacity:1;filter:brightness(1.04)}100%{transform:rotateY(0);opacity:1;filter:brightness(1)}}
+@keyframes passportPageShade{0%{opacity:.8}100%{opacity:0}}
 .passport-photo{height:390px;background:#eee9df;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .story-slide img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
 .story-caption{position:relative;padding:24px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;min-width:0;color:var(--primary)}
@@ -101,9 +108,9 @@ section{padding:120px 24px;max-width:1100px;margin:0 auto;text-align:center;}
 .story-counter{font-family:Montserrat,sans-serif;font-size:.8rem;letter-spacing:2px;color:var(--primary);font-variant-numeric:tabular-nums}
 @keyframes passportFade{from{opacity:.45;transform:translateX(var(--story-enter,0px))}to{opacity:1;transform:translateX(0)}}
 .album-card{transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .38s ease,filter .38s ease!important}
-@media(prefers-reduced-motion:reduce){.story-slide.active{animation:none!important}.album-card,.album-stage{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.story-slide.active{animation:none!important}.passport-touch-icon,.passport-touch-ripple{animation:none!important}.album-card,.album-stage{transition:none!important}}
 @media(max-width:768px){.passport-pages{padding:10px}.story-slide{grid-template-columns:1fr}.passport-photo{height:clamp(240px,85vw,380px)}.story-caption{padding:12px 16px 18px;min-height:0}.passport-stop{min-height:62px;padding-right:80px}.passport-title{font-size:1.65rem}.story-caption p{font-size:1.05rem}.passport-stamp{top:8px;right:12px;width:64px;height:64px;margin-top:0;font-size:.46rem}.passport-stamp b{font-size:.95rem}.passport-stamp .stamp-stage{font-size:.43rem;letter-spacing:.2px}}
-@media(prefers-reduced-motion:reduce){.story-slide.active{animation:none}}
+@media(prefers-reduced-motion:reduce){.story-slide.active{animation:none}.passport-touch-icon,.passport-touch-ripple{animation:none}}
 
 /* 3. Lịch trình sự kiện kiểu thiệp Luxury */
 .event-container{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:20px;}
@@ -195,7 +202,12 @@ section{padding:80px 20px;}
 .passport-cover{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;border-radius:7px;background:linear-gradient(110deg,#1e3025,#344b3b 13%,#263b30 95%);color:#c5a880;cursor:pointer;transform-origin:left center;transition:transform .8s ease,opacity .45s .25s;backface-visibility:hidden;display:grid;place-items:center;padding:24px;box-sizing:border-box;overflow:hidden}
 .passport-cover:before,.passport-cover:after{content:'';position:absolute;inset:12px;border:1px solid #c5a880;pointer-events:none;border-radius:3px}.passport-cover:after{inset:17px;border-color:#c5a88066}
 .passport-cover-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);text-align:center;position:relative;max-width:100%}
-.passport-cover-kicker,.passport-cover-hint{font:400 .7rem Montserrat,sans-serif;letter-spacing:2px;color:#e8dac5}.passport-cover-title{font:400 clamp(28px,5vw,48px)/1.1 Cinzel,serif;letter-spacing:3px}.passport-cover-monogram{font:italic 36px Cormorant Garamond,Georgia,serif}.passport-cover svg{width:80px;height:80px}.passport-cover:focus-visible{outline:3px solid #e8dac5;outline-offset:-22px}.story-slideshow.passport-open .passport-cover{transform:rotateY(-155deg);opacity:0;pointer-events:none}.passport-cover[hidden]{display:none}
+.passport-cover-kicker,.passport-cover-hint{font:400 .7rem Montserrat,sans-serif;letter-spacing:2px;color:#e8dac5}
+.passport-touch{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:2px;color:#e8dac5;font:500 .62rem Montserrat,sans-serif;letter-spacing:2.2px}
+.passport-touch-icon{width:34px!important;height:42px!important;filter:drop-shadow(0 0 5px rgba(197,168,128,.28));animation:touchPulse 1.7s ease-in-out infinite}
+.passport-touch-ripple{transform-origin:40px 40px;animation:touchRipple 1.7s ease-out infinite}
+@keyframes touchPulse{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(-5px);opacity:1}}
+@keyframes touchRipple{0%{opacity:0;transform:scale(.65)}35%{opacity:.85}100%{opacity:0;transform:scale(1.35)}}.passport-cover-title{font:400 clamp(28px,5vw,48px)/1.1 Cinzel,serif;letter-spacing:3px}.passport-cover-monogram{font:italic 36px Cormorant Garamond,Georgia,serif}.passport-cover svg{width:80px;height:80px}.passport-cover:focus-visible{outline:3px solid #e8dac5;outline-offset:-22px}.story-slideshow.passport-open .passport-cover{transform:rotateY(-155deg);opacity:0;pointer-events:none}.passport-cover[hidden]{display:none}
 @media(max-width:600px){.passport-cover-inner{gap:16px}.passport-cover-title{font-size:32px}.passport-cover svg{width:70px;height:70px}}
 @media(prefers-reduced-motion:reduce){.passport-cover{transition:none!important}}
 </style>
@@ -215,11 +227,27 @@ section{padding:80px 20px;}
 @media(prefers-reduced-motion:reduce){#gift .wg-unbox,#gift .wg-reveal,#gift .wg-reveal .wg-card{transition:none!important}#gift .wg-opening svg,#gift .wg-opening .wg-lid,#gift .wg-opening .wg-spark{animation:none!important}}
 
 #gift .wg-trigger svg{width:160px;height:151px;transform-origin:50% 80%}#gift .wg-lid{transform-origin:90px 47px}#gift .wg-trigger:not(.wg-opening) svg{animation:wg-gentle-wiggle 4s ease-in-out infinite}@keyframes wg-gentle-wiggle{0%,20%,100%{transform:rotate(0)}4%,12%{transform:rotate(-3deg)}8%,16%{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){#gift .wg-trigger:not(.wg-opening) svg{animation:none}}
+</style><style>
+/* V32: consistent Vietnamese typography and active navigation */
+.hero h1, .passport-header, #gift .wg-card h3 {font-family:"Noto Serif", Georgia, serif;}
+nav a[aria-current="location"]{color:var(--gold);}
+nav a[aria-current="location"]::after{width:100%;}
+nav a:focus-visible::after{width:100%;}
+#home,#story,#event,#album{scroll-margin-top:var(--nav-offset,70px);}
+@media(prefers-reduced-motion:reduce){nav a,nav a::after{transition:none;}}
+
+/* V34: Vietnamese glyph consistency — Noto Serif includes complete Vietnamese diacritics. */
+h1, h2, h3, h4{font-family:"Noto Serif", Georgia, serif;letter-spacing:1px;}
+.hero h1,.passport-header,#gift .wg-card h3,.event-card h3,.event-date,.story-caption p,.passport-stop,.passport-stamp,.passport-sub,.section-header h2{font-family:"Noto Serif",Georgia,serif;}
+.hero h1{letter-spacing:1px;}
+.event-time,.hero-date{font-family:"Cinzel",Georgia,serif;}
+
 </style></head>
    <body>
       <!-- Nút điều khiển Bật/Tắt nhạc thiết kế ghim cố định ở góc dưới bên phải -->
       <div
          id="music-control"
+         role="button" tabindex="0" aria-label="Bật nhạc nền"
          onclick="toggleMusic()"
          style="
             position: fixed;
@@ -249,7 +277,7 @@ section{padding:80px 20px;}
          </div>
       </div>
       <!-- Trình phát nhạc gọi file nội bộ trong máy -->
-      <audio id="wedding-audio" loop preload="none">
+      <audio id="wedding-audio" preload="none">
          <source src="./Beautiful_In_White.mp3" type="audio/mpeg" />
          Trình duyệt của bạn không hỗ trợ phát âm thanh.
       </audio>
@@ -262,7 +290,7 @@ section{padding:80px 20px;}
 </style>
       <!-- Thanh Menu -->
       <nav>
-         <a href="#home">Trang Chủ</a>
+         <a href="#home" aria-current="location">Trang Chủ</a>
          <a href="#story">Hành Trình</a>
          <a href="#event">Lễ Cưới</a>
          <a href="#album">Ảnh Cưới</a>
@@ -306,7 +334,7 @@ section{padding:80px 20px;}
             </div>
          </div>
       </div>
-<section id="story"><div class="section-header" data-aos="fade-up"><h2>Our Journey</h2><div class="divider"></div></div><div class="story-slideshow" data-aos="fade-up"><button type="button" class="passport-cover" aria-label="Mở hộ chiếu tình yêu"><span class="passport-cover-inner"><span class="passport-cover-kicker">THE JOURNEY OF LOVE</span><span class="passport-cover-title">LOVE<br>PASSPORT</span><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#c5a880" stroke-width="1.1"><circle cx="40" cy="40" r="31"/><ellipse cx="40" cy="40" rx="16" ry="31"/><path d="M9 40H71 M15 23Q40 34 65 23 M15 57Q40 46 65 57"/><path d="M40 49C10 29 33 19 40 34C47 19 70 29 40 49Z" fill="#263b30"/></g></svg><span class="passport-cover-monogram">A &amp; H</span><span class="passport-cover-kicker">DESTINATION: FOREVER</span><span class="passport-cover-hint">Chạm để mở hộ chiếu tình yêu</span></span></button><div class="passport-header">Love Passport<small>AN &amp; HOÀN · OUR JOURNEY</small></div><div class="passport-pages"><article class="story-slide active" aria-hidden="false"><div class="passport-photo"><img src="assets/passport-1.webp" alt="Cát Bà • Mùa thu" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 01</span><h3 class="passport-title">Where It All Began</h3><p>Vào một ngày mùa thu ở Cát Bà xinh đẹp, chúng mình tình cờ gặp nhau, bắt đầu bằng những câu chuyện giản dị...</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">CAT BA</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-2.webp" alt="Chung một niềm đam mê" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 02</span><h3 class="passport-title">A Shared Passion</h3><p>Chúng mình dần cảm mến nhau và nhận ra cả hai đều có chung niềm yêu thích khám phá thế giới</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">EXPLORE</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-3.webp" alt="Cùng nhau đi muôn nơi" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 03</span><h3 class="passport-title">Exploring Vietnam</h3><p>Rồi cứ thế, chúng mình nắm tay nhau đi qua nhiều vùng đất trên dải đất hình chữ S</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">VIET NAM</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-4.webp" alt="Kỷ niệm của đôi mình" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 04</span><h3 class="passport-title">Making Memories</h3><p>... từng ngày viết nên những kỷ niệm của riêng hai đứa</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">MEMORIES</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-5.webp" alt="Lễ dạm ngõ • 11.07.2026" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 05</span><h3 class="passport-title">A Promise of Forever</h3><p>Hành trình ấy không phải lúc nào cũng bằng phẳng. Nhưng sau những khó khăn, chúng mình vẫn chọn nắm tay nhau bước tiếp</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">PROMISE</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-6.webp" alt="Về chung một nhà • 03.01.2027" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 06</span><h3 class="passport-title">Destination: Forever</h3><p>Sau tất cả, chúng mình quyết định trở thành bạn đồng hành của nhau trong chuyến đi dài nhất – chuyến đi mang tên cuộc đời</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">FOREVER</span></div></div></article></div><div class="story-controls"><button class="story-arrow story-prev" type="button" aria-label="Điểm dừng trước" onclick="changeStorySlide(-1)">&#8249;</button><span class="story-counter" aria-live="polite">01 / 06</span><button class="story-arrow story-next" type="button" aria-label="Điểm dừng tiếp theo" onclick="changeStorySlide(1)">&#8250;</button></div></div></section>
+<section id="story"><div class="section-header" data-aos="fade-up"><h2>Our Journey</h2><div class="divider"></div></div><div class="story-slideshow" data-aos="fade-up"><button type="button" class="passport-cover" aria-label="Mở hộ chiếu tình yêu"><span class="passport-cover-inner"><span class="passport-cover-kicker">THE JOURNEY OF LOVE</span><span class="passport-cover-title">LOVE<br>PASSPORT</span><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#c5a880" stroke-width="1.1"><circle cx="40" cy="40" r="31"/><ellipse cx="40" cy="40" rx="16" ry="31"/><path d="M9 40H71 M15 23Q40 34 65 23 M15 57Q40 46 65 57"/><path d="M40 49C10 29 33 19 40 34C47 19 70 29 40 49Z" fill="#263b30"/></g></svg><span class="passport-cover-monogram">A &amp; H</span><span class="passport-cover-kicker">DESTINATION: FOREVER</span><span class="passport-touch" aria-hidden="true"><svg class="passport-touch-icon" viewBox="0 0 80 80" fill="none"><circle class="passport-touch-ripple" cx="40" cy="40" r="28" stroke="#c5a880" stroke-width="1.4"/><path d="M31 39V24a5 5 0 0 1 10 0v18-8a4.5 4.5 0 0 1 9 0v8-5a4 4 0 0 1 8 0v9c0 13-7 22-19 22h-2c-7 0-11-4-15-10l-6-9a4.5 4.5 0 0 1 7-5l8 8" stroke="#e8dac5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 5v7M14 17l5 5M66 17l-5 5" stroke="#c5a880" stroke-width="1.5" stroke-linecap="round"/></svg><span>TOUCH TO OPEN</span></span></span></button><div class="passport-header">Love Passport<small>AN &amp; HOÀN · OUR JOURNEY</small></div><div class="passport-pages"><article class="story-slide active" aria-hidden="false"><div class="passport-photo"><img src="assets/passport-1.webp" alt="Cát Bà • Mùa thu" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 01</span><h3 class="passport-title">Where It All Began</h3><p>Vào một ngày mùa thu ở Cát Bà xinh đẹp, chúng mình tình cờ gặp nhau, bắt đầu bằng những câu chuyện giản dị...</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">CAT BA</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-2.webp" alt="Chung một niềm đam mê" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 02</span><h3 class="passport-title">A Shared Passion</h3><p>Chúng mình dần cảm mến nhau và nhận ra cả hai đều có chung niềm yêu thích khám phá thế giới</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">EXPLORE</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-3.webp" alt="Cùng nhau đi muôn nơi" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 03</span><h3 class="passport-title">Exploring Vietnam</h3><p>Rồi cứ thế, chúng mình nắm tay nhau đi qua nhiều vùng đất trên dải đất hình chữ S</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">VIET NAM</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-4.webp" alt="Kỷ niệm của đôi mình" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 04</span><h3 class="passport-title">Making Memories</h3><p>... từng ngày viết nên những kỷ niệm của riêng hai đứa</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">MEMORIES</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-5.webp" alt="Lễ dạm ngõ • 11.07.2026" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 05</span><h3 class="passport-title">A Promise of Forever</h3><p>Hành trình ấy không phải lúc nào cũng bằng phẳng. Nhưng sau những khó khăn, chúng mình vẫn chọn nắm tay nhau bước tiếp</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">PROMISE</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-6.webp" alt="Về chung một nhà • 03.01.2027" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 06</span><h3 class="passport-title">Destination: Forever</h3><p>Sau tất cả, chúng mình quyết định trở thành bạn đồng hành của nhau trong chuyến đi dài nhất – chuyến đi mang tên cuộc đời</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">FOREVER</span></div></div></article></div><div class="story-controls"><button class="story-arrow story-prev" type="button" aria-label="Điểm dừng trước" onclick="changeStorySlide(-1)">&#8249;</button><span class="story-counter" aria-live="polite">01 / 06</span><button class="story-arrow story-next" type="button" aria-label="Điểm dừng tiếp theo" onclick="changeStorySlide(1)">&#8250;</button></div></div></section>
       <section id="event" style="background-color: #f7f6f2">
          <div class="section-header" data-aos="fade-up">
             <h2>Wedding Events</h2>
@@ -418,68 +446,89 @@ section{padding:80px 20px;}
             }
          }, 1000);
       </script><script>
-         const audio = document.getElementById("wedding-audio");
-         const icon = document.getElementById("music-status-icon");
-         const btnCircle = document.getElementById("music-btn-circle");
-         let isPlaying = false;
+         // V34: reliable playlist handoff. Browsers require a real user gesture for first playback.
+         (() => {
+            const audio = document.getElementById("wedding-audio");
+            const icon = document.getElementById("music-status-icon");
+            const btnCircle = document.getElementById("music-btn-circle");
+            if (!audio || !icon || !btnCircle) return;
 
-         // Hàm bật / tắt nhạc khi khách chủ động click trực tiếp vào nút icon 🎵
-         function toggleMusic() {
-            if (isPlaying) {
+            const playlist = ["./Beautiful_In_White.mp3", "./My%20Love.mp3"];
+            let trackIndex = 0;
+            let musicRequested = false;
+            let playPending = false;
+
+            audio.preload = "metadata";
+            audio.src = playlist[0];
+            audio.load();
+
+            function updateMusicUI() {
+               const playing = !audio.paused && !audio.ended;
+               icon.textContent = playing ? "🎵" : "🔇";
+               btnCircle.classList.toggle("music-spinning", playing);
+               const control = document.getElementById("music-control");
+               if (control) control.setAttribute("aria-label", playing ? "Tắt nhạc nền" : "Bật nhạc nền");
+            }
+
+            function removeGestureListeners() {
+               document.removeEventListener("pointerdown", startMusicFromGesture, true);
+               document.removeEventListener("keydown", startMusicFromGesture, true);
+            }
+            function addGestureListeners() {
+               document.addEventListener("pointerdown", startMusicFromGesture, {capture:true, passive:true});
+               document.addEventListener("keydown", startMusicFromGesture, true);
+            }
+
+            async function attemptPlayback() {
+               if (playPending || !musicRequested) return;
+               playPending = true;
+               try {
+                  await audio.play();
+                  removeGestureListeners();
+               } catch (error) {
+                  // Keep the one-gesture retry path available if Safari/mobile blocks playback.
+                  addGestureListeners();
+               } finally {
+                  playPending = false;
+                  updateMusicUI();
+               }
+            }
+
+            function startMusicFromGesture(event) {
+               if (event && event.target && event.target.closest && event.target.closest("#music-control")) return;
+               musicRequested = true;
+               attemptPlayback();
+            }
+
+            function toggleMusic() {
+               if (!audio.paused && !audio.ended) {
+                  musicRequested = false;
+                  audio.pause();
+                  addGestureListeners();
+                  updateMusicUI();
+                  return;
+               }
+               musicRequested = true;
+               attemptPlayback();
+            }
+            window.toggleMusic = toggleMusic;
+
+            audio.addEventListener("play", updateMusicUI);
+            audio.addEventListener("pause", updateMusicUI);
+            audio.addEventListener("ended", () => {
+               if (!musicRequested) return;
+               trackIndex = (trackIndex + 1) % playlist.length;
                audio.pause();
-               icon.innerText = "🔇";
-               btnCircle.classList.remove("music-spinning"); // Dừng xoay đĩa nhạc
-               isPlaying = false;
-            } else {
-               playAudioSecurely();
-            }
-         }
-
-         // Hàm cốt lõi kích hoạt âm thanh một cách an toàn
-         function playAudioSecurely() {
-            audio
-               .play()
-               .then(() => {
-                  isPlaying = true;
-                  icon.innerText = "🎵";
-                  btnCircle.classList.add("music-spinning"); // Đĩa nhạc tự động xoay tròn sinh động
-                  removeInteractionListeners(); // Kích hoạt thành công thì gỡ bỏ lắng nghe để tiết kiệm hiệu năng
-               })
-               .catch((error) => {
-                  // Trường hợp trình duyệt quá nghiêm ngặt (như Safari trên một số phiên bản iOS), hệ thống sẽ im lặng chờ khách click
-                  console.log("Trình duyệt đang chặn quyền Autoplay: ", error);
-               });
-         }
-
-         // Hàm kích hoạt khi phát hiện hành động cuộn trang hoặc chạm vuốt màn hình
-         function triggerMusicOnScroll() {
-            if (!isPlaying) {
-               playAudioSecurely();
-            }
-         }
-
-         // Cơ chế xóa bỏ lắng nghe sự kiện
-         function removeInteractionListeners() {
-            window.removeEventListener("scroll", triggerMusicOnScroll);
-            document.removeEventListener("scroll", triggerMusicOnScroll);
-            document.removeEventListener("touchstart", triggerMusicOnScroll);
-            document.removeEventListener("mousemove", triggerMusicOnScroll);
-         }
-
-         // Đăng ký chuỗi sự kiện để bắt trọn khoảnh khắc khách vừa cuộn trang/thao tác trên màn hình
-         window.addEventListener("scroll", triggerMusicOnScroll, {
-            passive: true,
-         });
-         document.addEventListener("scroll", triggerMusicOnScroll, {
-            passive: true,
-         });
-         document.addEventListener("touchstart", triggerMusicOnScroll, {
-            passive: true,
-         });
-         document.addEventListener("mousemove", triggerMusicOnScroll, {
-            passive: true,
-         });
-      </script><script>
+               audio.src = playlist[trackIndex];
+               audio.load();
+               // Continue the playlist immediately; if the browser blocks it, retry on next gesture.
+               attemptPlayback();
+            });
+            audio.addEventListener("error", updateMusicUI);
+            addGestureListeners();
+            updateMusicUI();
+         })();
+            </script><script>
          // Hiệu ứng trái tim bay lãng mạn
 function createFloatingHeart() {
     const story = document.querySelector("#story");
@@ -530,7 +579,7 @@ const storySlides = document.querySelectorAll('.story-slide');
 function showStorySlide(index) {
     if (!storySlides.length) return;
     const next = Math.max(0, Math.min(index, storySlides.length - 1));
-    storySlideshow.style.setProperty('--story-enter', next > currentStorySlide ? '18px' : next < currentStorySlide ? '-18px' : '0px');
+    const direction = next > currentStorySlide ? 'next' : next < currentStorySlide ? 'prev' : 'first';
     currentStorySlide = next;
     const image = storySlides[currentStorySlide].querySelector('img');
     if (image) image.fetchPriority = "high";
@@ -538,7 +587,10 @@ function showStorySlide(index) {
     storySlideshow.querySelector('.story-prev').disabled = currentStorySlide === 0;
     storySlideshow.querySelector('.story-next').disabled = currentStorySlide === storySlides.length-1;
     storySlides.forEach((slide,i) => {
-        slide.classList.toggle('active',i === currentStorySlide);
+        slide.classList.remove('active','turn-next','turn-prev','turn-first');
+        if(i === currentStorySlide) {
+            slide.classList.add('active', direction === 'first' ? 'turn-first' : direction === 'prev' ? 'turn-prev' : 'turn-next');
+        }
         slide.setAttribute('aria-hidden',String(i !== currentStorySlide));
     });
 }
@@ -949,5 +1001,29 @@ document.querySelectorAll('#gift a[download]').forEach(a=>{
   const close=document.createElement('button');close.textContent='Đóng';close.style.cssText='padding:12px 30px;border:1px solid #c5a880;background:white;color:#344b3b;border-radius:8px';close.onclick=()=>overlay.remove();overlay.append(img,hint,close);document.body.append(overlay);
  });
 });
-</script><script>(()=>{const b=document.getElementById('wg-trigger'),box=document.getElementById('wg-unbox'),panel=document.getElementById('wg-reveal');b.addEventListener('click',()=>{b.disabled=true;b.setAttribute('aria-expanded','true');b.classList.add('wg-opening');const reveal=()=>{panel.querySelectorAll('img[data-src]').forEach(img=>{img.src=img.dataset.src;});box.classList.add('wg-done');panel.removeAttribute('inert');panel.setAttribute('aria-hidden','false');panel.classList.add('wg-shown');setTimeout(()=>{box.hidden=true;box.style.display='none';},700);};if(matchMedia('(prefers-reduced-motion: reduce)').matches)reveal();else setTimeout(reveal,550);},{once:true});})();</script></body>
+</script><script>(()=>{const b=document.getElementById('wg-trigger'),box=document.getElementById('wg-unbox'),panel=document.getElementById('wg-reveal');b.addEventListener('click',()=>{b.disabled=true;b.setAttribute('aria-expanded','true');b.classList.add('wg-opening');const reveal=()=>{panel.querySelectorAll('img[data-src]').forEach(img=>{img.src=img.dataset.src;});box.classList.add('wg-done');panel.removeAttribute('inert');panel.setAttribute('aria-hidden','false');panel.classList.add('wg-shown');setTimeout(()=>{box.hidden=true;box.style.display='none';},700);};if(matchMedia('(prefers-reduced-motion: reduce)').matches)reveal();else setTimeout(reveal,550);},{once:true});})();</script><script>
+(() => {
+ const nav = document.querySelector('nav');
+ const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+ const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+ let queued = false;
+ function activate(index) { links.forEach((a,i) => { if(i===index) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); }); }
+ function update(){
+   queued=false;
+   const offset=nav.getBoundingClientRect().bottom;
+   const line=offset+Math.min(100,Math.max(24,(innerHeight-offset)*.15));
+   let active=0;
+   sections.forEach((section,i)=>{if(section && section.getBoundingClientRect().top<=line) active=i;});
+   activate(active);
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
+ function resize(){document.documentElement.style.setProperty('--nav-offset',nav.offsetHeight+'px');schedule();}
+ links.forEach((a,i)=>a.addEventListener('click',()=>{activate(i);schedule();}));
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',resize,{passive:true});
+ window.addEventListener('load',resize);
+ if('ResizeObserver' in window){const ro=new ResizeObserver(resize);ro.observe(nav);}
+ resize();
+})();
+</script></body>
 </html>
