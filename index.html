@@ -37,7 +37,7 @@
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       <link
-         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;400;500&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;400;500&display=swap"
          rel="stylesheet"
       />
       <!-- Nhúng thư viện hiệu ứng cuộn trang Animate On Scroll (AOS) -->
@@ -51,7 +51,7 @@
 --transition:all 0.5s cubic-bezier(0.25, 1, 0.5, 1);}
 /* Khởi tạo CSS Reset cơ bản */
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:"Noto Serif", serif;background-color:#fbfbfa;color:var(--text-dark);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body{font-family:"Cormorant Garamond", serif;background-color:#fbfbfa;color:var(--text-dark);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 /* Cấu trúc Tiêu đề nghệ thuật */
 h1, h2, h3, h4{font-family:"Cinzel", serif;font-weight:400;letter-spacing:2px;color:var(--primary);}
 .serif-italic{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:400;}
@@ -85,14 +85,14 @@ section{padding:120px 24px;max-width:1100px;margin:0 auto;text-align:center;}
 .passport-header small{display:block;font-family:Montserrat,sans-serif;font-size:.65rem;letter-spacing:2px;margin-top:6px;color:#e8dac5}
 .passport-pages{display:grid;padding:18px;gap:0;perspective:1800px;transform-style:preserve-3d}
 .story-slide{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;visibility:hidden;opacity:0;pointer-events:none;min-width:0;background:#fffdf8;border:1px solid #dfd2be;backface-visibility:hidden;transform-style:preserve-3d;transform-origin:left center;box-shadow:inset 5px 0 10px rgba(72,55,32,.07)}
-.story-slide.active{visibility:visible;opacity:1;pointer-events:auto;animation:passportPageNext 1.05s cubic-bezier(.22,.72,.25,1) both;transform-origin:left center}
-.story-slide.active.turn-prev{animation-name:passportPagePrev;transform-origin:right center}
-.story-slide.active.turn-first{animation:none}
-.story-slide:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(48,39,25,.14),transparent 18%,transparent 82%,rgba(48,39,25,.08));}
-.story-slide.active:not(.turn-first):after{animation:passportPageShade 1.05s ease both}
-@keyframes passportPageNext{0%{transform:rotateY(-78deg);opacity:.35;filter:brightness(.78)}55%{transform:rotateY(8deg);opacity:1;filter:brightness(1.04)}100%{transform:rotateY(0);opacity:1;filter:brightness(1)}}
-@keyframes passportPagePrev{0%{transform:rotateY(78deg);opacity:.35;filter:brightness(.78)}55%{transform:rotateY(-8deg);opacity:1;filter:brightness(1.04)}100%{transform:rotateY(0);opacity:1;filter:brightness(1)}}
-@keyframes passportPageShade{0%{opacity:.8}100%{opacity:0}}
+.story-slide.active{visibility:visible;opacity:1;pointer-events:auto;position:relative;z-index:1}
+.story-slide.turn-out{visibility:visible;opacity:1;pointer-events:none;position:relative;z-index:2;animation:passportPageNext 1.05s ease-in-out both;transform-origin:left center}
+.story-slide.turn-out.turn-prev{animation-name:passportPagePrev;transform-origin:right center}
+.story-slide.turn-out:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(48,39,25,.32),transparent 70%);animation:passportPageShade 1.05s ease both}
+@keyframes passportPageNext{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes passportPagePrev{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+@keyframes passportPageShade{0%{opacity:0}48%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.story-slide.turn-out{animation:none!important}}
 .passport-photo{height:390px;background:#eee9df;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .story-slide img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
 .story-caption{position:relative;padding:24px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;min-width:0;color:var(--primary)}
@@ -199,17 +199,20 @@ section{padding:80px 20px;}
 
 
 .story-slideshow{position:relative;perspective:1400px;isolation:isolate}
-.passport-cover{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;border-radius:7px;background:linear-gradient(110deg,#1e3025,#344b3b 13%,#263b30 95%);color:#c5a880;cursor:pointer;transform-origin:left center;transition:transform .8s ease,opacity .45s .25s;backface-visibility:hidden;display:grid;place-items:center;padding:24px;box-sizing:border-box;overflow:hidden}
+.passport-cover{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;border-radius:7px;background:linear-gradient(110deg,#1e3025,#344b3b 13%,#263b30 95%);color:#c5a880;cursor:pointer;transform-origin:left center;transition:transform 1.5s ease-in-out;backface-visibility:hidden;display:grid;place-items:center;padding:24px;box-sizing:border-box;overflow:hidden}
 .passport-cover:before,.passport-cover:after{content:'';position:absolute;inset:12px;border:1px solid #c5a880;pointer-events:none;border-radius:3px}.passport-cover:after{inset:17px;border-color:#c5a88066}
 .passport-cover-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);text-align:center;position:relative;max-width:100%}
 .passport-cover-kicker,.passport-cover-hint{font:400 .7rem Montserrat,sans-serif;letter-spacing:2px;color:#e8dac5}
-.passport-touch{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:2px;color:#e8dac5;font:500 .62rem Montserrat,sans-serif;letter-spacing:2.2px}
+.story-slideshow.passport-open .passport-touch{opacity:0;transition:opacity .25s ease}.passport-touch{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:2px;color:#e8dac5;font:500 .62rem Montserrat,sans-serif;letter-spacing:2.2px}
 .passport-touch-icon{width:34px!important;height:42px!important;filter:drop-shadow(0 0 5px rgba(197,168,128,.28));animation:touchPulse 1.7s ease-in-out infinite}
 .passport-touch-ripple{transform-origin:40px 40px;animation:touchRipple 1.7s ease-out infinite}
 @keyframes touchPulse{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(-5px);opacity:1}}
-@keyframes touchRipple{0%{opacity:0;transform:scale(.65)}35%{opacity:.85}100%{opacity:0;transform:scale(1.35)}}.passport-cover-title{font:400 clamp(28px,5vw,48px)/1.1 Cinzel,serif;letter-spacing:3px}.passport-cover-monogram{font:italic 36px Cormorant Garamond,Georgia,serif}.passport-cover svg{width:80px;height:80px}.passport-cover:focus-visible{outline:3px solid #e8dac5;outline-offset:-22px}.story-slideshow.passport-open .passport-cover{transform:rotateY(-155deg);opacity:0;pointer-events:none}.passport-cover[hidden]{display:none}
+@keyframes touchRipple{0%{opacity:0;transform:scale(.65)}35%{opacity:.85}100%{opacity:0;transform:scale(1.35)}}.passport-cover-title{font:400 clamp(28px,5vw,48px)/1.1 Cinzel,serif;letter-spacing:3px}.passport-cover-monogram{font:italic 36px Cormorant Garamond,Georgia,serif}.passport-cover svg{width:80px;height:80px}.passport-cover:focus-visible{outline:3px solid #e8dac5;outline-offset:-22px}.story-slideshow.passport-open .passport-cover{transform:rotateY(-180deg);pointer-events:none}.passport-cover[hidden]{display:none}
 @media(max-width:600px){.passport-cover-inner{gap:16px}.passport-cover-title{font-size:32px}.passport-cover svg{width:70px;height:70px}}
 @media(prefers-reduced-motion:reduce){.passport-cover{transition:none!important}}
+
+.event-card h3 .event-circumflex{position:relative;display:inline-block;}
+.event-card h3 .event-circumflex::after{content:"";position:absolute;left:calc(50% - 1px);top:.30em;width:.23em;height:.13em;transform:translateX(-50%);background:currentColor;clip-path:polygon(0 100%,50% 0,100% 100%,82% 100%,50% 35%,18% 100%);pointer-events:none;}
 </style>
    <style>#gift .wg-intro{max-width:560px;margin:18px auto;color:#687469;text-align:center;line-height:1.7}#gift .wg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:720px;margin:0 auto;padding:0 12px}#gift .wg-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 12px 12px;border:1px solid #d8c7ad;border-radius:16px;background:#fffdf8;color:#344b3b;text-align:center;box-shadow:0 5px 22px #344b3b0b}#gift .wg-role{font-size:11px;letter-spacing:2px;color:#92764e}#gift .wg-card h3{font-size:clamp(12px,2.5vw,19px);margin:0;line-height:1.4}#gift .wg-qr{width:100%;max-width:220px;aspect-ratio:1;object-fit:contain;background:white;border-radius:8px}#gift .wg-account{font-size:clamp(12px,2.8vw,18px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#gift .wg-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#gift .wg-actions button,#gift .wg-actions a{font:inherit;font-size:12px;padding:8px 10px;border:1px solid #c5a880;border-radius:20px;background:transparent;color:#344b3b;text-decoration:none;cursor:pointer}#gift .wg-status{font-size:11px;min-height:16px;color:#687469}@media(max-width:420px){#gift .wg-grid{gap:8px;padding:0}#gift .wg-card{padding:15px 7px 8px}}</style><style>
 #gift .wg-unbox{max-width:744px;margin:24px auto 0;display:grid;grid-template-rows:1fr;transition:grid-template-rows .65s ease;overflow:hidden}
@@ -229,20 +232,15 @@ section{padding:80px 20px;}
 #gift .wg-trigger svg{width:160px;height:151px;transform-origin:50% 80%}#gift .wg-lid{transform-origin:90px 47px}#gift .wg-trigger:not(.wg-opening) svg{animation:wg-gentle-wiggle 4s ease-in-out infinite}@keyframes wg-gentle-wiggle{0%,20%,100%{transform:rotate(0)}4%,12%{transform:rotate(-3deg)}8%,16%{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){#gift .wg-trigger:not(.wg-opening) svg{animation:none}}
 </style><style>
 /* V32: consistent Vietnamese typography and active navigation */
-.hero h1, .passport-header, #gift .wg-card h3 {font-family:"Noto Serif", Georgia, serif;}
 nav a[aria-current="location"]{color:var(--gold);}
 nav a[aria-current="location"]::after{width:100%;}
 nav a:focus-visible::after{width:100%;}
 #home,#story,#event,#album{scroll-margin-top:var(--nav-offset,70px);}
 @media(prefers-reduced-motion:reduce){nav a,nav a::after{transition:none;}}
 
-/* V34: Vietnamese glyph consistency — Noto Serif includes complete Vietnamese diacritics. */
-h1, h2, h3, h4{font-family:"Noto Serif", Georgia, serif;letter-spacing:1px;}
-.hero h1,.passport-header,#gift .wg-card h3,.event-card h3,.event-date,.story-caption p,.passport-stop,.passport-stamp,.passport-sub,.section-header h2{font-family:"Noto Serif",Georgia,serif;}
-.hero h1{letter-spacing:1px;}
-.event-time,.hero-date{font-family:"Cinzel",Georgia,serif;}
 
-</style></head>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap&amp;text=L%E1%BB%85%20Vu%20QuyT%C3%A2n%20H%C3%B4n" />
+</head>
    <body>
       <!-- Nút điều khiển Bật/Tắt nhạc thiết kế ghim cố định ở góc dưới bên phải -->
       <div
@@ -361,7 +359,7 @@ h1, h2, h3, h4{font-family:"Noto Serif", Georgia, serif;letter-spacing:1px;}
         </div>
     </div>
     <div class="event-card" data-aos="fade-up" data-aos-delay="400">
-        <h3>Lễ Tân Hôn</h3>
+        <h3 aria-label="Lễ Tân Hôn">Lễ T<span class="event-circumflex" aria-hidden="true">a</span>n H<span class="event-circumflex" aria-hidden="true">o</span>n</h3>
         <div class="event-time">11:00</div>
         <div class="event-date"><span>Chủ Nhật</span><strong><time datetime="2027-01-03">03 . 01 . 2027</time></strong></div>
         <div class="event-address">
@@ -576,36 +574,80 @@ setInterval(createFloatingHeart, 700);
 let currentStorySlide = 0;
 const storySlideshow = document.querySelector('.story-slideshow');
 const storySlides = document.querySelectorAll('.story-slide');
+let storyTurning = false;
 function showStorySlide(index) {
-    if (!storySlides.length) return;
+    if (!storySlides.length || storyTurning) return;
     const next = Math.max(0, Math.min(index, storySlides.length - 1));
-    const direction = next > currentStorySlide ? 'next' : next < currentStorySlide ? 'prev' : 'first';
+    const old = storySlides[currentStorySlide];
+    const turning = next !== currentStorySlide && old.classList.contains('active') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const backwards = next < currentStorySlide;
     currentStorySlide = next;
-    const image = storySlides[currentStorySlide].querySelector('img');
-    if (image) image.fetchPriority = "high";
-    storySlideshow.querySelector('.story-counter').textContent = String(currentStorySlide+1).padStart(2,'0') + ' / ' + String(storySlides.length).padStart(2,'0');
-    storySlideshow.querySelector('.story-prev').disabled = currentStorySlide === 0;
-    storySlideshow.querySelector('.story-next').disabled = currentStorySlide === storySlides.length-1;
+    const image = storySlides[next].querySelector('img');
+    if (image) image.fetchPriority = 'high';
+    const prevButton = storySlideshow.querySelector('.story-prev');
+    const nextButton = storySlideshow.querySelector('.story-next');
+    storySlideshow.querySelector('.story-counter').textContent = String(next+1).padStart(2,'0') + ' / ' + String(storySlides.length).padStart(2,'0');
     storySlides.forEach((slide,i) => {
-        slide.classList.remove('active','turn-next','turn-prev','turn-first');
-        if(i === currentStorySlide) {
-            slide.classList.add('active', direction === 'first' ? 'turn-first' : direction === 'prev' ? 'turn-prev' : 'turn-next');
-        }
-        slide.setAttribute('aria-hidden',String(i !== currentStorySlide));
+        slide.classList.remove('active','turn-out','turn-next','turn-prev','turn-first');
+        if(i === next) slide.classList.add('active');
+        slide.setAttribute('aria-hidden',String(i !== next));
     });
+    const unlock = () => {
+        old.classList.remove('turn-out','turn-prev');
+        storyTurning = false;
+        prevButton.disabled = next === 0;
+        nextButton.disabled = next === storySlides.length-1;
+    };
+    if (turning) {
+        storyTurning = true;
+        prevButton.disabled = nextButton.disabled = true;
+        old.classList.add('turn-out');
+        if (backwards) old.classList.add('turn-prev');
+        setTimeout(unlock, 1050);
+    } else unlock();
 }
 let passportOpened = false;
 function changeStorySlide(direction) { if(passportOpened) showStorySlide(currentStorySlide + direction); }
 const passportCover = storySlideshow.querySelector('.passport-cover');
 const passportContents = Array.from(storySlideshow.children).filter(el => el !== passportCover);
 passportContents.forEach(el => el.inert = true);
-passportCover.addEventListener('click', () => {
-    if(passportOpened) return;
+let passportAutoTimer = null;
+let passportObserver = null;
+function cancelPassportAuto() {
+    clearTimeout(passportAutoTimer);
+    passportAutoTimer = null;
+}
+function passportVisible() {
+    const r = storySlideshow.getBoundingClientRect();
+    const w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
+    const h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    return !document.hidden && r.width * r.height > 0 && w*h/(r.width*r.height) >= .6;
+}
+function openPassport() {
+    if (passportOpened) return;
     passportOpened = true;
+    cancelPassportAuto();
+    if (passportObserver) passportObserver.disconnect();
+    document.removeEventListener('visibilitychange', schedulePassportAuto);
     storySlideshow.classList.add('passport-open');
     passportCover.disabled = true;
-    setTimeout(() => { passportCover.hidden = true; passportContents.forEach(el => el.inert = false); }, 800);
-});
+    setTimeout(() => { passportCover.hidden = true; passportContents.forEach(el => el.inert = false); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1500);
+}
+function schedulePassportAuto() {
+    if (passportOpened || !passportVisible()) { cancelPassportAuto(); return; }
+    if (passportAutoTimer !== null) return;
+    passportAutoTimer = setTimeout(() => {
+        passportAutoTimer = null;
+        if (passportVisible()) openPassport();
+    }, 2000);
+}
+passportCover.addEventListener('click', openPassport);
+if ('IntersectionObserver' in window) {
+    passportObserver = new IntersectionObserver(schedulePassportAuto, {threshold:[0,.6,1]});
+    passportObserver.observe(storySlideshow);
+    document.addEventListener('visibilitychange', schedulePassportAuto);
+}
+
 if (storySlideshow) {
     let start = null;
     storySlideshow.addEventListener('pointerdown', e => {
