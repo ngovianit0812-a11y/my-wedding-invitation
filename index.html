@@ -86,12 +86,13 @@ section{padding:120px 24px;max-width:1100px;margin:0 auto;text-align:center;}
 .passport-pages{display:grid;padding:18px;gap:0;perspective:1800px;transform-style:preserve-3d}
 .story-slide{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;visibility:hidden;opacity:0;pointer-events:none;min-width:0;background:#fffdf8;border:1px solid #dfd2be;backface-visibility:hidden;transform-style:preserve-3d;transform-origin:left center;box-shadow:inset 5px 0 10px rgba(72,55,32,.07)}
 .story-slide.active{visibility:visible;opacity:1;pointer-events:auto;position:relative;z-index:1}
-.story-slide.turn-out{visibility:visible;opacity:1;pointer-events:none;position:relative;z-index:2;animation:passportPageNext 1.05s ease-in-out both;transform-origin:left center}
+ .story-slide.turn-out{visibility:visible;opacity:1;pointer-events:none;position:relative;z-index:2;animation:passportPageNext 1.35s cubic-bezier(.42,0,.25,1) both;transform-origin:left center;backface-visibility:hidden}
 .story-slide.turn-out.turn-prev{animation-name:passportPagePrev;transform-origin:right center}
-.story-slide.turn-out:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(48,39,25,.32),transparent 70%);animation:passportPageShade 1.05s ease both}
-@keyframes passportPageNext{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
-@keyframes passportPagePrev{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
-@keyframes passportPageShade{0%{opacity:0}48%{opacity:1}100%{opacity:0}}
+.story-slide.turn-out:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(48,39,25,.08),transparent 40%,rgba(48,39,25,.22) 88%,rgba(255,255,255,.38));animation:passportPageShade 1.35s ease both;border-radius:0 12px 12px 0}
+.story-slide.turn-out.turn-prev:after{background:linear-gradient(270deg,rgba(48,39,25,.08),transparent 40%,rgba(48,39,25,.22) 88%,rgba(255,255,255,.38));border-radius:12px 0 0 12px}
+@keyframes passportPageNext{0%{transform:rotateY(0);border-radius:0}25%{transform:rotateY(-18deg) skewY(-.6deg);border-radius:0 8px 18px 0}50%{transform:rotateY(-65deg) skewY(-1.3deg);border-radius:0 16px 25px 0}75%{transform:rotateY(-125deg) skewY(-.5deg)}100%{transform:rotateY(-180deg)}}
+@keyframes passportPagePrev{0%{transform:rotateY(0);border-radius:0}25%{transform:rotateY(18deg) skewY(.6deg);border-radius:8px 0 0 18px}50%{transform:rotateY(65deg) skewY(1.3deg);border-radius:16px 0 0 25px}75%{transform:rotateY(125deg) skewY(.5deg)}100%{transform:rotateY(180deg)}}
+@keyframes passportPageShade{0%,100%{opacity:0}45%,65%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.story-slide.turn-out{animation:none!important}}
 .passport-photo{height:390px;background:#eee9df;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .story-slide img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
@@ -199,17 +200,7 @@ section{padding:80px 20px;}
 
 
 .story-slideshow{position:relative;perspective:1400px;isolation:isolate}
-.passport-cover{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;border-radius:7px;background:linear-gradient(110deg,#1e3025,#344b3b 13%,#263b30 95%);color:#c5a880;cursor:pointer;transform-origin:left center;transition:transform 1.5s ease-in-out;backface-visibility:hidden;display:grid;place-items:center;padding:24px;box-sizing:border-box;overflow:hidden}
-.passport-cover:before,.passport-cover:after{content:'';position:absolute;inset:12px;border:1px solid #c5a880;pointer-events:none;border-radius:3px}.passport-cover:after{inset:17px;border-color:#c5a88066}
-.passport-cover-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);text-align:center;position:relative;max-width:100%}
-.passport-cover-kicker,.passport-cover-hint{font:400 .7rem Montserrat,sans-serif;letter-spacing:2px;color:#e8dac5}
-.story-slideshow.passport-open .passport-touch{opacity:0;transition:opacity .25s ease}.passport-touch{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:2px;color:#e8dac5;font:500 .62rem Montserrat,sans-serif;letter-spacing:2.2px}
-.passport-touch-icon{width:34px!important;height:42px!important;filter:drop-shadow(0 0 5px rgba(197,168,128,.28));animation:touchPulse 1.7s ease-in-out infinite}
-.passport-touch-ripple{transform-origin:40px 40px;animation:touchRipple 1.7s ease-out infinite}
-@keyframes touchPulse{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(-5px);opacity:1}}
-@keyframes touchRipple{0%{opacity:0;transform:scale(.65)}35%{opacity:.85}100%{opacity:0;transform:scale(1.35)}}.passport-cover-title{font:400 clamp(28px,5vw,48px)/1.1 Cinzel,serif;letter-spacing:3px}.passport-cover-monogram{font:italic 36px Cormorant Garamond,Georgia,serif}.passport-cover svg{width:80px;height:80px}.passport-cover:focus-visible{outline:3px solid #e8dac5;outline-offset:-22px}.story-slideshow.passport-open .passport-cover{transform:rotateY(-180deg);pointer-events:none}.passport-cover[hidden]{display:none}
-@media(max-width:600px){.passport-cover-inner{gap:16px}.passport-cover-title{font-size:32px}.passport-cover svg{width:70px;height:70px}}
-@media(prefers-reduced-motion:reduce){.passport-cover{transition:none!important}}
+
 
 .event-card h3 .event-circumflex{position:relative;display:inline-block;}
 .event-card h3 .event-circumflex::after{content:"";position:absolute;left:calc(50% - 1px);top:.30em;width:.23em;height:.13em;transform:translateX(-50%);background:currentColor;clip-path:polygon(0 100%,50% 0,100% 100%,82% 100%,50% 35%,18% 100%);pointer-events:none;}
@@ -228,7 +219,7 @@ section{padding:80px 20px;}
 #gift .wg-opening .wg-spark{animation:wg-spark-burst 2s ease-out both}
 #gift .wg-burst{position:absolute;left:50%;top:48%;width:1px;height:1px;pointer-events:none;z-index:2}
 #gift .wg-trigger{isolation:isolate}
-#gift .wg-burst i{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:#c5a880;opacity:0;box-shadow:0 0 8px #c5a88088}
+#gift .wg-burst i{position:absolute;left:0;top:0;width:12px;height:12px;background:#c5a880;opacity:0;clip-path:path("M6 11 C4 9 0 6 0 3.5 C0 0 4 -1 6 2 C8 -1 12 0 12 3.5 C12 6 8 9 6 11 Z")}
 #gift .wg-opening .wg-burst i{animation:wg-particle-pop 2s cubic-bezier(.12,.72,.2,1) both}
 #gift .wg-burst i:nth-child(1){--x:-105px;--y:-88px;--r:35deg}
 #gift .wg-burst i:nth-child(2){--x:-72px;--y:-125px;--r:80deg}
@@ -251,7 +242,7 @@ section{padding:80px 20px;}
 @keyframes wg-bloom{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1.24);opacity:0}}@keyframes wg-lift{0%{transform:none}100%{transform:translateY(-32px) rotate(-12deg)}}@keyframes wg-spark{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
 @media(prefers-reduced-motion:reduce){#gift .wg-unbox,#gift .wg-reveal,#gift .wg-reveal .wg-card{transition:none!important}#gift .wg-opening svg,#gift .wg-opening .wg-lid,#gift .wg-opening .wg-spark,#gift .wg-opening .wg-burst i{animation:none!important}}
 
-#gift .wg-trigger svg{width:160px;height:151px;transform-origin:50% 80%}#gift .wg-lid{transform-origin:90px 47px}#gift .wg-trigger:not(.wg-opening) svg{animation:wg-gentle-wiggle 4s ease-in-out infinite}@keyframes wg-gentle-wiggle{0%,20%,100%{transform:rotate(0)}4%,12%{transform:rotate(-3deg)}8%,16%{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){#gift .wg-trigger:not(.wg-opening) svg{animation:none}}
+#gift .wg-trigger svg{width:160px;height:151px;transform-origin:50% 80%}#gift .wg-lid{transform-origin:90px 47px}#gift .wg-trigger:not(.wg-opening) svg{animation:wg-gentle-wiggle 2s ease-in-out infinite}@keyframes wg-gentle-wiggle{0%,20%,100%{transform:rotate(0)}4%,12%{transform:rotate(-3deg)}8%,16%{transform:rotate(3deg)}}@media(prefers-reduced-motion:reduce){#gift .wg-trigger:not(.wg-opening) svg{animation:none}}
 </style><style>
 /* V32: consistent Vietnamese typography and active navigation */
 nav a[aria-current="location"]{color:var(--gold);}
@@ -298,7 +289,7 @@ nav a:focus-visible::after{width:100%;}
       </div>
       <!-- Trình phát nhạc gọi file nội bộ trong máy -->
       <audio id="wedding-audio" preload="none">
-         <source src="./Beautiful_In_White.mp3" type="audio/mpeg" />
+         <source src="./My%20Love.mp3" type="audio/mpeg" />
          Trình duyệt của bạn không hỗ trợ phát âm thanh.
       </audio>
       <!-- Thêm một đoạn CSS nhỏ để tạo hiệu ứng xoay đĩa nhạc khi phát bài hát -->
@@ -354,7 +345,7 @@ nav a:focus-visible::after{width:100%;}
             </div>
          </div>
       </div>
-<section id="story"><div class="section-header" data-aos="fade-up"><h2>Our Journey</h2><div class="divider"></div></div><div class="story-slideshow" data-aos="fade-up"><button type="button" class="passport-cover" aria-label="Mở hộ chiếu tình yêu"><span class="passport-cover-inner"><span class="passport-cover-kicker">THE JOURNEY OF LOVE</span><span class="passport-cover-title">LOVE<br>PASSPORT</span><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#c5a880" stroke-width="1.1"><circle cx="40" cy="40" r="31"/><ellipse cx="40" cy="40" rx="16" ry="31"/><path d="M9 40H71 M15 23Q40 34 65 23 M15 57Q40 46 65 57"/><path d="M40 49C10 29 33 19 40 34C47 19 70 29 40 49Z" fill="#263b30"/></g></svg><span class="passport-cover-monogram">A &amp; H</span><span class="passport-cover-kicker">DESTINATION: FOREVER</span><span class="passport-touch" aria-hidden="true"><svg class="passport-touch-icon" viewBox="0 0 80 80" fill="none"><circle class="passport-touch-ripple" cx="40" cy="40" r="28" stroke="#c5a880" stroke-width="1.4"/><path d="M31 39V24a5 5 0 0 1 10 0v18-8a4.5 4.5 0 0 1 9 0v8-5a4 4 0 0 1 8 0v9c0 13-7 22-19 22h-2c-7 0-11-4-15-10l-6-9a4.5 4.5 0 0 1 7-5l8 8" stroke="#e8dac5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 5v7M14 17l5 5M66 17l-5 5" stroke="#c5a880" stroke-width="1.5" stroke-linecap="round"/></svg><span>TOUCH TO OPEN</span></span></span></button><div class="passport-header">Love Passport<small>AN &amp; HOÀN · OUR JOURNEY</small></div><div class="passport-pages"><article class="story-slide active" aria-hidden="false"><div class="passport-photo"><img src="assets/passport-1.webp" alt="Cát Bà • Mùa thu" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 01</span><h3 class="passport-title">Where It All Began</h3><p>Vào một ngày mùa thu ở Cát Bà xinh đẹp, chúng mình tình cờ gặp nhau, bắt đầu bằng những câu chuyện giản dị...</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">CAT BA</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-2.webp" alt="Chung một niềm đam mê" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 02</span><h3 class="passport-title">A Shared Passion</h3><p>Chúng mình dần cảm mến nhau và nhận ra cả hai đều có chung niềm yêu thích khám phá thế giới</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">EXPLORE</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-3.webp" alt="Cùng nhau đi muôn nơi" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 03</span><h3 class="passport-title">Exploring Vietnam</h3><p>Rồi cứ thế, chúng mình nắm tay nhau đi qua nhiều vùng đất trên dải đất hình chữ S</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">VIET NAM</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-4.webp" alt="Kỷ niệm của đôi mình" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 04</span><h3 class="passport-title">Making Memories</h3><p>... từng ngày viết nên những kỷ niệm của riêng hai đứa</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">MEMORIES</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-5.webp" alt="Lễ dạm ngõ • 11.07.2026" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 05</span><h3 class="passport-title">A Promise of Forever</h3><p>Hành trình ấy không phải lúc nào cũng bằng phẳng. Nhưng sau những khó khăn, chúng mình vẫn chọn nắm tay nhau bước tiếp</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">PROMISE</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-6.webp" alt="Về chung một nhà • 03.01.2027" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 06</span><h3 class="passport-title">Destination: Forever</h3><p>Sau tất cả, chúng mình quyết định trở thành bạn đồng hành của nhau trong chuyến đi dài nhất – chuyến đi mang tên cuộc đời</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">FOREVER</span></div></div></article></div><div class="story-controls"><button class="story-arrow story-prev" type="button" aria-label="Điểm dừng trước" onclick="changeStorySlide(-1)">&#8249;</button><span class="story-counter" aria-live="polite">01 / 06</span><button class="story-arrow story-next" type="button" aria-label="Điểm dừng tiếp theo" onclick="changeStorySlide(1)">&#8250;</button></div></div></section>
+<section id="story"><div class="section-header" data-aos="fade-up"><h2>Our Journey</h2><div class="divider"></div></div><div class="story-slideshow" data-aos="fade-up"><div class="passport-header">Love Passport<small>AN &amp; HOÀN · OUR JOURNEY</small></div><div class="passport-pages"><article class="story-slide active" aria-hidden="false"><div class="passport-photo"><img src="assets/passport-1.webp" alt="Cát Bà • Mùa thu" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 01</span><h3 class="passport-title">Where It All Began</h3><p>Vào một ngày mùa thu ở Cát Bà xinh đẹp, chúng mình tình cờ gặp nhau, bắt đầu bằng những câu chuyện giản dị...</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">CAT BA</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-2.webp" alt="Chung một niềm đam mê" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 02</span><h3 class="passport-title">A Shared Passion</h3><p>Chúng mình dần cảm mến nhau và nhận ra cả hai đều có chung niềm yêu thích khám phá thế giới</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">EXPLORE</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-3.webp" alt="Cùng nhau đi muôn nơi" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 03</span><h3 class="passport-title">Exploring Vietnam</h3><p>Rồi cứ thế, chúng mình nắm tay nhau đi qua nhiều vùng đất trên dải đất hình chữ S</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">VIET NAM</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-4.webp" alt="Kỷ niệm của đôi mình" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 04</span><h3 class="passport-title">Making Memories</h3><p>... từng ngày viết nên những kỷ niệm của riêng hai đứa</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">MEMORIES</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-5.webp" alt="Lễ dạm ngõ • 11.07.2026" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 05</span><h3 class="passport-title">A Promise of Forever</h3><p>Hành trình ấy không phải lúc nào cũng bằng phẳng. Nhưng sau những khó khăn, chúng mình vẫn chọn nắm tay nhau bước tiếp</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">PROMISE</span></div></div></article><article class="story-slide" aria-hidden="true"><div class="passport-photo"><img src="assets/passport-6.webp" alt="Về chung một nhà • 03.01.2027" decoding="async" loading="eager" fetchpriority="low"></div><div class="story-caption"><span class="passport-stop">STOP 06</span><h3 class="passport-title">Destination: Forever</h3><p>Sau tất cả, chúng mình quyết định trở thành bạn đồng hành của nhau trong chuyến đi dài nhất – chuyến đi mang tên cuộc đời</p><div class="passport-stamp" aria-hidden="true">A &amp; H<b>♡</b><span class="stamp-stage">FOREVER</span></div></div></article></div><div class="story-controls"><button class="story-arrow story-prev" type="button" aria-label="Điểm dừng trước" onclick="changeStorySlide(-1)">&#8249;</button><span class="story-counter" aria-live="polite">01 / 06</span><button class="story-arrow story-next" type="button" aria-label="Điểm dừng tiếp theo" onclick="changeStorySlide(1)">&#8250;</button></div></div></section>
       <section id="event" style="background-color: #f7f6f2">
          <div class="section-header" data-aos="fade-up">
             <h2>Wedding Events</h2>
@@ -424,7 +415,7 @@ nav a:focus-visible::after{width:100%;}
          <button class="album-lightbox-nav album-lightbox-next" id="album-lightbox-next" type="button" aria-label="Ảnh tiếp theo">&#8250;</button>
       </div>
       
-      <section id="gift"><div class="section-header" data-aos="fade-up"><h2>Wedding Gifts</h2><div class="divider"></div><p style="text-align:center;font-style:italic;margin:16px auto 0;max-width:600px;line-height:1.6;">Mỗi lời chúc, mỗi món quà đều là những yêu thương mà chúng mình trân quý.</p></div><div class="wg-unbox" id="wg-unbox"><div class="wg-unbox-inner"><button type="button" class="wg-trigger" id="wg-trigger" aria-expanded="false" aria-controls="wg-reveal"><span class="wg-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 180 170" aria-hidden="true"><g class="wg-spark" fill="#c5a880"><circle cx="28" cy="36" r="3"/><circle cx="150" cy="30" r="3"/><circle cx="15" cy="85" r="2"/><circle cx="165" cy="86" r="2"/><path d="M90 1l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g><ellipse cx="90" cy="151" rx="58" ry="4" fill="#c5a880" opacity=".15"/><rect x="32" y="65" width="116" height="79" rx="2" fill="#344b3b" stroke="#b99c73"/><rect x="40" y="79" width="100" height="57" fill="none" stroke="#c5a880"/><rect x="44" y="83" width="92" height="49" fill="none" stroke="#c5a880" stroke-width=".5"/><text x="90" y="115" font-family="Georgia,serif" font-size="24" font-style="italic" font-weight="400" text-anchor="middle" fill="#c5a880">A &amp; H</text><g class="wg-lid"><rect x="25" y="47" width="130" height="24" rx="2" fill="#405b48" stroke="#b99c73"/><path d="M90 48 C62 46 29 35 42 15 C56 -2 81 25 90 48 C118 46 151 35 138 15 C124 -2 99 25 90 48Z" fill="none" stroke="#b99c73" stroke-width="3"/><path d="M90 47 Q78 67 63 85 L76 80 L80 90 Q92 65 90 47 M90 47 Q102 67 117 85 L104 80 L100 90 Q88 65 90 47" fill="#c5a880"/><ellipse cx="90" cy="47" rx="8" ry="6" fill="#b99c73"/></g></svg><strong>Send Your Love</strong><small>Chạm gửi yêu thương</small></button></div></div><div class="wg-reveal" id="wg-reveal" inert aria-hidden="true"><div class="wg-reveal-inner"><div class="wg-grid"><article class="wg-card"><span class="wg-role">THE GROOM</span><h3>NGO VI AN</h3><img class="wg-qr" data-src="assets/qr-7.png" alt="Mã QR Techcombank - NGO VI AN" loading="lazy"><strong>Techcombank</strong><span class="wg-account">19073885045012</span><div class="wg-actions"><button type="button" data-account="19073885045012">Sao chép STK</button><a href="assets/qr-7.png" download="QR-chu-re.png">Lưu QR</a></div><span class="wg-status" role="status"></span></article><article class="wg-card"><span class="wg-role">THE BRIDE</span><h3>NGUYEN THI HOAN</h3><img class="wg-qr" data-src="assets/qr-8.png" alt="Mã QR VietinBank - NGUYEN THI HOAN" loading="lazy"><strong>VietinBank</strong><span class="wg-account">109884375060</span><div class="wg-actions"><button type="button" data-account="109884375060">Sao chép STK</button><a href="assets/qr-8.png" download="QR-co-dau.png">Lưu QR</a></div><span class="wg-status" role="status"></span></article></div></div></div></section>
+      <section id="gift"><div class="section-header" data-aos="fade-up"><h2>Wedding Gifts</h2><div class="divider"></div><p style="text-align:center;font-style:italic;margin:16px auto 0;max-width:600px;line-height:1.6;">Mỗi lời chúc, mỗi món quà đều là những yêu thương mà chúng mình trân quý.</p></div><div class="wg-unbox" id="wg-unbox"><div class="wg-unbox-inner"><button type="button" class="wg-trigger" id="wg-trigger" aria-expanded="false" aria-controls="wg-reveal"><span class="wg-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 180 170" aria-hidden="true"><g class="wg-spark" fill="#c5a880"><path transform="translate(28 36) scale(0.75)" d="M0 5 C-12 -3 -5 -10 0 -4 C5 -10 12 -3 0 5Z"/><path transform="translate(150 30) scale(0.75)" d="M0 5 C-12 -3 -5 -10 0 -4 C5 -10 12 -3 0 5Z"/><path transform="translate(15 85) scale(0.5)" d="M0 5 C-12 -3 -5 -10 0 -4 C5 -10 12 -3 0 5Z"/><path transform="translate(165 86) scale(0.5)" d="M0 5 C-12 -3 -5 -10 0 -4 C5 -10 12 -3 0 5Z"/><path d="M90 1l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g><ellipse cx="90" cy="151" rx="58" ry="4" fill="#c5a880" opacity=".15"/><rect x="32" y="65" width="116" height="79" rx="2" fill="#344b3b" stroke="#b99c73"/><rect x="40" y="79" width="100" height="57" fill="none" stroke="#c5a880"/><rect x="44" y="83" width="92" height="49" fill="none" stroke="#c5a880" stroke-width=".5"/><text x="90" y="115" font-family="Georgia,serif" font-size="24" font-style="italic" font-weight="400" text-anchor="middle" fill="#c5a880">A &amp; H</text><g class="wg-lid"><rect x="25" y="47" width="130" height="24" rx="2" fill="#405b48" stroke="#b99c73"/><path d="M90 48 C62 46 29 35 42 15 C56 -2 81 25 90 48 C118 46 151 35 138 15 C124 -2 99 25 90 48Z" fill="none" stroke="#b99c73" stroke-width="3"/><path d="M90 47 Q78 67 63 85 L76 80 L80 90 Q92 65 90 47 M90 47 Q102 67 117 85 L104 80 L100 90 Q88 65 90 47" fill="#c5a880"/><ellipse cx="90" cy="47" rx="8" ry="6" fill="#b99c73"/></g></svg><strong>Send Your Love</strong><small>Chạm gửi yêu thương</small></button></div></div><div class="wg-reveal" id="wg-reveal" inert aria-hidden="true"><div class="wg-reveal-inner"><div class="wg-grid"><article class="wg-card"><span class="wg-role">THE GROOM</span><h3>NGO VI AN</h3><img class="wg-qr" data-src="assets/qr-7.png" alt="Mã QR Techcombank - NGO VI AN" loading="lazy"><strong>Techcombank</strong><span class="wg-account">19073885045012</span><div class="wg-actions"><button type="button" data-account="19073885045012">Sao chép STK</button><a href="assets/qr-7.png" download="QR-chu-re.png">Lưu QR</a></div><span class="wg-status" role="status"></span></article><article class="wg-card"><span class="wg-role">THE BRIDE</span><h3>NGUYEN THI HOAN</h3><img class="wg-qr" data-src="assets/qr-8.png" alt="Mã QR VietinBank - NGUYEN THI HOAN" loading="lazy"><strong>VietinBank</strong><span class="wg-account">109884375060</span><div class="wg-actions"><button type="button" data-account="109884375060">Sao chép STK</button><a href="assets/qr-8.png" download="QR-co-dau.png">Lưu QR</a></div><span class="wg-status" role="status"></span></article></div></div></div></section>
       <footer>
          <h3>An & Hoàn</h3>
          <p class="serif-italic">
@@ -473,7 +464,7 @@ nav a:focus-visible::after{width:100%;}
             const btnCircle = document.getElementById("music-btn-circle");
             if (!audio || !icon || !btnCircle) return;
 
-            const playlist = ["./Beautiful_In_White.mp3", "./My%20Love.mp3"];
+            const playlist = ["./My%20Love.mp3", "./Beautiful_In_White.mp3"];
             let trackIndex = 0;
             let musicRequested = false;
             let playPending = false;
@@ -625,55 +616,15 @@ function showStorySlide(index) {
         prevButton.disabled = nextButton.disabled = true;
         old.classList.add('turn-out');
         if (backwards) old.classList.add('turn-prev');
-        setTimeout(unlock, 1050);
+        setTimeout(unlock, 1350);
     } else unlock();
 }
-let passportOpened = false;
-function changeStorySlide(direction) { if(passportOpened) showStorySlide(currentStorySlide + direction); }
-const passportCover = storySlideshow.querySelector('.passport-cover');
-const passportContents = Array.from(storySlideshow.children).filter(el => el !== passportCover);
-passportContents.forEach(el => el.inert = true);
-let passportAutoTimer = null;
-let passportObserver = null;
-function cancelPassportAuto() {
-    clearTimeout(passportAutoTimer);
-    passportAutoTimer = null;
-}
-function passportVisible() {
-    const r = storySlideshow.getBoundingClientRect();
-    const w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
-    const h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
-    return !document.hidden && r.width * r.height > 0 && w*h/(r.width*r.height) >= .6;
-}
-function openPassport() {
-    if (passportOpened) return;
-    passportOpened = true;
-    cancelPassportAuto();
-    if (passportObserver) passportObserver.disconnect();
-    document.removeEventListener('visibilitychange', schedulePassportAuto);
-    storySlideshow.classList.add('passport-open');
-    passportCover.disabled = true;
-    setTimeout(() => { passportCover.hidden = true; passportContents.forEach(el => el.inert = false); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1500);
-}
-function schedulePassportAuto() {
-    if (passportOpened || !passportVisible()) { cancelPassportAuto(); return; }
-    if (passportAutoTimer !== null) return;
-    passportAutoTimer = setTimeout(() => {
-        passportAutoTimer = null;
-        if (passportVisible()) openPassport();
-    }, 2000);
-}
-passportCover.addEventListener('click', openPassport);
-if ('IntersectionObserver' in window) {
-    passportObserver = new IntersectionObserver(schedulePassportAuto, {threshold:[0,.6,1]});
-    passportObserver.observe(storySlideshow);
-    document.addEventListener('visibilitychange', schedulePassportAuto);
-}
+function changeStorySlide(direction) { showStorySlide(currentStorySlide + direction); }
 
 if (storySlideshow) {
     let start = null;
     storySlideshow.addEventListener('pointerdown', e => {
-        if (!passportOpened || !e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
+        if (!e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
         start = {x:e.clientX,y:e.clientY,id:e.pointerId};
     });
     window.addEventListener('pointerup', e => {
