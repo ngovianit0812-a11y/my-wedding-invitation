@@ -90,7 +90,7 @@ section{padding:120px 24px;max-width:1100px;margin:0 auto;text-align:center;}
 .story-slide.turn-out{
   visibility:visible;opacity:1;pointer-events:none;position:relative;z-index:3;
   transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;
-  animation:passportFlipbookNext 2.3s cubic-bezier(.42,.02,.18,1) both;
+  animation:passportFlipbookNext 1.5s cubic-bezier(.42,.02,.18,1) both;
   will-change:transform,border-radius,box-shadow,filter;
 }
 .story-slide.turn-out.turn-prev{
@@ -104,7 +104,7 @@ section{padding:120px 24px;max-width:1100px;margin:0 auto;text-align:center;}
     radial-gradient(ellipse 19% 78% at 100% 50%,rgba(255,255,255,.95) 0%,rgba(232,218,193,.82) 22%,rgba(81,61,34,.32) 48%,transparent 78%),
     linear-gradient(90deg,transparent 67%,rgba(54,40,22,.17) 86%,rgba(255,255,255,.62) 100%);
   transform-origin:right center;
-  animation:passportFlipbookCurl 2.3s ease-in-out both;
+  animation:passportFlipbookCurl 1.5s ease-in-out both;
 }
 .story-slide.turn-out.turn-prev:before{
   transform-origin:left center;
@@ -116,7 +116,7 @@ section{padding:120px 24px;max-width:1100px;margin:0 auto;text-align:center;}
 .story-slide.turn-out:after{
   content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(230,218,196,.35) 48%,rgba(61,45,25,.22));
-  opacity:0;animation:passportFlipbookBack 2.3s ease-in-out both;
+  opacity:0;animation:passportFlipbookBack 1.5s ease-in-out both;
 }
 .story-slide.turn-out.turn-prev:after{
   background:linear-gradient(270deg,rgba(255,255,255,0),rgba(230,218,196,.35) 48%,rgba(61,45,25,.22));
@@ -211,6 +211,8 @@ section{padding:120px 24px;max-width:1100px;margin:0 auto;text-align:center;}
 .event-card{background:white;border:1px solid rgba(195, 168, 128, 0.3);padding:60px 40px;width:45%;min-width:340px;border-radius:2px;position:relative;transition:var(--transition);box-shadow:0 5px 25px rgba(0, 0, 0, 0.02);}
 .event-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(28, 44, 34, 0.05);border-color:var(--gold);}
 .event-card h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.8rem;letter-spacing:2px;margin-bottom:20px;color:var(--primary);}
+
+.event-feast-label{font-family:"Montserrat",sans-serif;font-size:.78rem;letter-spacing:.7px;color:var(--text-light);margin:0 0 3px;}
 .event-time{font-family:"Cinzel", Georgia, serif;font-variant-numeric:lining-nums tabular-nums;font-size:2.2rem;color:var(--gold);margin-bottom:15px;font-weight:400;letter-spacing:1.5px;}
 .event-date{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 auto 18px;padding:12px 8px;border-top:1px solid #e5d6bf;border-bottom:1px solid #e5d6bf;background:#faf7f1;color:var(--primary);font-family:"Cormorant Garamond",Georgia,serif}.event-date span{font-size:1.05rem;font-style:italic}.event-date strong{font-size:1.85rem;font-weight:600;letter-spacing:2px;line-height:1.15;font-variant-numeric:tabular-nums}
 .event-detail{font-size:1.15rem;color:var(--text-light);margin-bottom:5px;}
@@ -447,12 +449,13 @@ nav a:focus-visible::after{width:100%;}
 <div class="event-container">
     <div class="event-card" data-aos="fade-up" data-aos-delay="200">
         <h3>Lễ Vu Quy</h3>
-        <div class="event-time">10:00</div>
+        <div class="event-feast-label">Tiệc mừng vào lúc</div>
+        <div class="event-time">10:30</div>
         <div class="event-date"><span>Chủ Nhật</span><strong><time datetime="2026-12-27">27 . 12 . 2026</time></strong></div>
         <div class="event-address">
-            <p><b>Tư Gia Nhà Gái</b></p>
+            <p><b>NHÀ VĂN HÓA THANH LÂM</b></p>
             <p style="color: var(--text-light); margin-top: 5px">
-                Thôn Đồng Hòa, xã Gia Hanh, tỉnh Hà Tĩnh
+                Thôn Đồng Hòa, Xã Gia Hanh, Tỉnh Hà Tĩnh
             </p>
             <a class="event-directions"
                href="https://maps.app.goo.gl/K7MRqcZqVpygtY137"
@@ -466,12 +469,13 @@ nav a:focus-visible::after{width:100%;}
     </div>
     <div class="event-card" data-aos="fade-up" data-aos-delay="400">
         <h3 aria-label="Lễ Tân Hôn">Lễ T<span class="event-circumflex" aria-hidden="true">a</span>n H<span class="event-circumflex" aria-hidden="true">o</span>n</h3>
+        <div class="event-feast-label">Tiệc mừng vào lúc</div>
         <div class="event-time">11:00</div>
         <div class="event-date"><span>Chủ Nhật</span><strong><time datetime="2027-01-03">03 . 01 . 2027</time></strong></div>
         <div class="event-address">
             <p><b>Tư Gia Nhà Trai</b></p>
             <p style="color: var(--text-light); margin-top: 5px">
-                Ấp Long An 1, xã Phước Vĩnh Tây, tỉnh Tây Ninh
+                Ấp Long An 1, Xã Phước Vĩnh Tây, Tỉnh Tây Ninh
             </p>
             <a class="event-directions"
                href="https://maps.app.goo.gl/JxMdoPZ2jM3AZgdu6"
@@ -709,7 +713,7 @@ function showStorySlide(index) {
         prevButton.disabled = nextButton.disabled = true;
         old.classList.add('turn-out');
         if (backwards) old.classList.add('turn-prev');
-        setTimeout(unlock, 2300);
+        setTimeout(unlock, 1500);
     } else unlock();
 }
 function changeStorySlide(direction) { showStorySlide(currentStorySlide + direction); }
